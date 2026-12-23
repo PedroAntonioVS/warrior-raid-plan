@@ -24,7 +24,7 @@ Tudo está em `index.html`, sem build nem dependências. Os dados ficam no come�
 | `LOG` | Parse, DPS e horários dos cooldowns do último log |
 | `WF` | Trechos sem Windfury na última raid, em segundos |
 | `ASK` | O que combinar com cada função e a mensagem pronta |
-| `EV` | Parse da kill anterior |
+| `EV`, `BIS`, `HAS` | Parse da kill anterior |
 
 Para ver no computador, abra o `index.html` no navegador. Ajustes e checklist ficam salvos só no navegador de quem usa.
 
