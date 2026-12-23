@@ -24,7 +24,9 @@ Tudo está em `index.html`, sem build nem dependências. Os dados ficam no come�
 | `LOG` | Parse, DPS e horários dos cooldowns do último log |
 | `WF` | Trechos sem Windfury na última raid, em segundos |
 | `ASK` | O que combinar com cada função e a mensagem pronta |
-| `EV`, `BIS`, `HAS` | Parse da kill anterior |
+| `EV` | Parse da kill anterior |
+| `BIS` | Listas BiS de Fury e Arms, com a origem de cada peça |
+| `HAS` | Peças que já vêm marcadas na aba BiS |
 
 Para ver no computador, abra o `index.html` no navegador. Ajustes e checklist ficam salvos só no navegador de quem usa.
 
