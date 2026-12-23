@@ -71,7 +71,7 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 <style>
 #cue{position:sticky;top:0;z-index:5;background:#7e2a1d}#cue.now{background:var(--bone);color:var(--dark)}
 #cue .w{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:12px}
-#cue strong{font:600 clamp(24px,5vw,36px)/1.05 Grenze,Georgia,serif}#cue .num{font-size:26px;font-weight:600}#clk{margin-left:auto}#cue .btn{border-color:currentColor;min-height:40px;padding-block:4px}
+#cue strong{font:600 clamp(24px,5vw,36px)/1.05 Grenze,Georgia,serif}#cue .num{font-size:26px;font-weight:600}#clk{margin-left:auto}#cue.fin strong{font-size:clamp(19px,3.4vw,26px);flex:1 1 100%}#cue .btn{border-color:currentColor;min-height:40px;padding-block:4px}
 .cols{display:grid;gap:52px 64px;padding-block:36px 56px}@media(min-width:960px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 #cd{margin:10px 0 24px;font-size:18px}
 .tr{position:relative;height:46px;background:var(--up);border-radius:6px;overflow:hidden}
@@ -81,7 +81,7 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 #pl .z,#pl .mk{padding-top:0;line-height:46px}
 #pl.on::after{content:"";position:absolute;inset-block:0;left:var(--p,0%);width:2px;background:#fff}
 .ax{font-variant-numeric:lining-nums tabular-nums;display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-top:5px}
-#seq{margin-top:20px}#seq li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line);transition:opacity .2s}
+#seq{margin-top:10px}#seq .num.wd{font-size:21px;padding-top:5px}#seq li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line);transition:opacity .2s}
 #seq .num{font-size:31px;line-height:1;font-weight:600;color:var(--war)}#seq li.past{opacity:.35}#seq li.cur{background:linear-gradient(90deg,#40201a,transparent)}
 .it{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:700;font-size:18px;line-height:1.35}.it span{display:flex;gap:7px;align-items:center}.it svg{width:18px;height:18px}
 .tools{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
@@ -92,19 +92,19 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 .sk b{font-size:18px;line-height:1.3;margin-right:8px}.sk small{display:block;font-size:15.500px;line-height:1.4;color:var(--dim)}
 .tag{display:inline-block;background:var(--war);color:var(--dark);font-size:13px;font-weight:700;line-height:1.45;border-radius:10px;padding:0 9px;vertical-align:2px}
 .more{margin-top:12px}.more .sk:last-child{border:0}.fe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 30px;padding:8px 0}.fe li{padding:5px 0 5px 18px;position:relative}.fe li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:50%;background:var(--war)}.fe .no li::before{background:var(--red)}.fe strong{display:block}
-@media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr)}#seq li{grid-template-columns:60px minmax(0,1fr)}#seq .num{font-size:27px}}
+@media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr)}#seq li{grid-template-columns:70px minmax(0,1fr)}#seq .num{font-size:27px}#seq .num.wd{font-size:19px}}
 </style>
 <div id="cue" hidden><div class="w"><strong id="nx"></strong><span class="num" id="nin"></span><span class="num" id="clk"></span><button class="btn" id="half">Boss em 50%</button><span id="wfr" hidden>Confira o buff de Windfury e peça agora se faltar</span></div></div>
 <div class="w cols">
 <section><h3>Cooldowns</h3><p id="cd"></p>
 <div class="tr" id="pl"></div><div class="ax"><span>0:00</span><span id="axe"></span></div>
-<ol id="seq"></ol>
+<p class="dim" style="margin-top:18px">No começo, siga o relógio. No final, siga a vida do boss: a hora é só estimativa.</p><ol id="seq"></ol>
 <div class="tools"><details id="adj"><summary>Ajustar o plano</summary><div class="ctl">
 <div><label for="dur">Duração da luta</label><div class="dur"><button class="btn" id="less" aria-label="Menos 15 segundos">−</button><input type="range" id="dur" min="60" max="600" step="5"><button class="btn" id="more" aria-label="Mais 15 segundos">+</button><output class="num" id="durt" for="dur"></output></div></div>
 <div id="winf"><label for="win" id="winl"></label><div class="dur"><input type="range" id="win" min="5" max="600" step="1"><output class="num" id="wint" for="win"></output></div></div>
 <div><label for="race">Racial</label><select id="race"><option value="orc">Orc: Blood Fury</option><option value="troll">Troll: Berserking</option><option value="">Outra raça</option></select></div>
 <label class="chk" for="reck"><input type="checkbox" id="reck">Usar Recklessness neste boss</label>
-<p class="dim">Bloodrage: a cada minuto, abaixo de 90 de Rage. Na poção, use Mighty Rage com a Rage baixa.</p></div></details>
+<p class="dim">Bloodrage: a cada minuto, abaixo de 90 de Rage. A duração muda os usos do começo e a estimativa do final.</p></div></details>
 <button class="btn" id="copy">Copiar plano</button></div>
 </section>
 <section id="sks"></section>
@@ -121,8 +121,8 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 <div id="v-logs" class="w pg" hidden>
 <h2>Seu parse subiu em 6 de 7 bosses</h2>
 <p class="lead">Hyjal Summit, 22 de dezembro: 10 kills, parse médio 71. Ao lado de cada parse, a diferença para a sua kill anterior, dos dias 17 ou 21. <a href="https://forever.warcraftlogs.com/reports/bxprV8YvkTDNzKCc">Abrir o log</a></p>
-<div class="fix"><div><h3>Dois Death Wish no Stillwind</h3><p>Os 4 tops com kill entre 3:17 e 4:15 usaram dois, com duas poções.</p></div><div><h3>Mighty Rage em todo boss</h3><p>Faltou poção em 4 das 10 kills: Battalion, Gharalis, Anara e Stillwind.</p></div><div><h3>O que já está bom</h3><p>95% do tempo ativo, Bloodrage no cooldown, só 4% da Rage de habilidades perdida e nenhuma morte nas kills.</p></div></div>
-<div class="key"><span><i style="background:var(--red)"></i>Death Wish</span><span><i style="background:var(--bone)"></i>Recklessness</span><span><i style="background:var(--pot)"></i>Poção</span></div>
+<div class="fix"><div><h3>Dois Death Wish no Stillwind</h3><p>Os 4 tops com kill entre 3:17 e 4:15 usaram dois, com duas poções.</p></div><div><h3>Mighty Rage em todo boss</h3><p>Faltou poção em 4 das 10 kills: Battalion, Gharalis, Anara e Stillwind. Nas outras você tomou Major Frenzy; o topo usa Mighty Rage, que também dá Rage.</p></div><div><h3>O que já está bom</h3><p>95% do tempo ativo, Bloodrage no cooldown, só 4% da Rage de habilidades perdida e nenhuma morte nas kills.</p></div></div>
+<div class="key"><span><i style="background:var(--red)"></i>Death Wish</span><span><i style="background:var(--bone)"></i>Recklessness</span><span><i style="background:var(--pot)"></i>Poção (Major Frenzy, 30 s)</span></div>
 <div id="lrs"></div></div>
 
 <style>
@@ -158,7 +158,7 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 #cmp{margin:16px 0 56px}.up{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:56px}
 .ck{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}.ck b{display:block;font-size:18px;line-height:1.3}.ck span span{color:var(--dim)}.ck input{margin-top:2px}.ck :checked+span{opacity:.5}.ck :checked+span b{text-decoration:line-through}
 .ui{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.35fr);gap:6px 22px;padding:22px 0;border-top:1px solid var(--line)}.ui input{margin-top:3px}.ui label{cursor:pointer}.ui b{display:block;font-size:19px;line-height:1.25}.ui label span{color:var(--dim)}.ui em{display:block;font-style:normal;font-weight:700;color:var(--war);margin-top:6px}
-.ui:has(:checked){opacity:.45}
+.ui:has(:checked){opacity:.45}.uh{margin:44px 0 14px;color:var(--war)}.uh:first-child{margin-top:0}
 @media(max-width:640px){.ui{grid-template-columns:24px minmax(0,1fr)}.ui>div{grid-column:2}}
 @media(max-width:560px){.cmp{grid-template-columns:minmax(0,1fr) 40px}.cmp strong{grid-row:auto;grid-column:1/-1}}
 </style>
@@ -166,9 +166,9 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 <h2>O topo bate mais forte com os mesmos botões</h2>
 <p class="lead">DPS por fonte no Tracker Stillwind. Você em 3:50, com 618 de DPS; um Fury do top 30 em 3:40, com <a href="https://forever.warcraftlogs.com/reports/6kvL3G2gzqjwxWC8?fight=35&type=damage-done&source=14">987</a>.</p>
 <div class="key" style="margin-top:26px"><span><i style="background:var(--war)"></i>Você</span><span><i style="background:var(--bone)"></i>Top 30</span></div><div id="cmp"></div>
-<h2>O que trocar e onde conseguir</h2><p class="lead">Na ordem em que eu gastaria o ouro: primeiro o que rende mais por moeda. Marque o que já resolveu.</p>
+<h2>O que trocar e onde conseguir</h2><p class="lead">Primeiro o que sai de graça. Depois, na ordem em que eu gastaria o ouro. Marque o que já resolveu.</p>
 <div class="st" style="margin:24px 0 26px"><div><span class="num" id="upg"></span>para o que falta, em estimativa</div><div><span class="num" id="upn"></span>resolvidos</div></div><div id="ups"></div>
-<p class="lead" style="font-size:16px">Preços vistos entre 15 e 22 de dezembro em outros servidores, então confira no seu leilão. A soma conta 10 poções, 8 pedras e os materiais do elmo; não conta a Ironwood Blade. <strong style="color:var(--ink)">Trinkets: pode manter.</strong> A Rune of the Guard Captain aparece em primeiro para a Horda em um guia de gear. A simulação da aba BiS usa outros dois, sem comparar com ela.</p></div>
+<p class="lead" style="font-size:16px">Preços vistos entre 15 e 22 de dezembro em outros servidores, então confira no seu leilão. A soma conta 10 poções, 8 pedras e os materiais do elmo. <strong style="color:var(--ink)">Trinkets: pode manter.</strong> A Rune of the Guard Captain aparece em primeiro para a Horda em um guia de gear. A simulação da aba BiS usa outros dois, sem comparar com ela.</p></div>
 
 <style>
 .bh{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
@@ -215,7 +215,7 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 <script>
 {
 const $=i=>document.getElementById(i),KEY='warrior-raid-v1';
-const P='Siga o plano padrão: tudo no final, com o boss em Execute.';
+const P='Plano padrão: um uso no pull, se a luta for longa, e tudo no Execute.';
 // a: ancora dos cooldowns (fim | 30 | janela)
 const B=[
 ['bandalar','Hyjal Summit','Bandalar',['Mate os Treants assim que aparecerem','Se Heaven’s Wrath marcar você, saia do grupo'],['Bater com pouca vida: Thorns devolve dano a cada golpe seu','Ficar na frente dele: Wild Slash é em cone'],P+' Aproveite para acertar os Treants junto com o boss.'],
@@ -248,7 +248,7 @@ const RAIDS=[...new Set(B.map(b=>b.raid))];
 const S={
 fury:{n:'Fury, 17/34/0 com duas armas',s:'Berserker Stance. Whirlwind e Bloodthirst no cooldown, e a Rage que sobra vira Heroic Strike cedo.',
 r:[[30,'Bloodthirst: 30','l'],[50,'Heroic Strike: 50','u'],[65,'Hamstring: 65','l']],
-me:{t:'Seu Stillwind contra os 8 melhores',r:[['Heroic Strikes por minuto','9,7','15,5',1],['Rage ao usar Heroic Strike','73','50',1],['Tempo com a Rage quase cheia','11%','4%',1],['Overpower e Rend por minuto','0','4,3',1],['Bloodthirst, do máximo possível','94%','83%'],['Whirlwind, do máximo possível','90%','83%']],n:'Só a parte antes do Execute. A sua luta durou 3:51 e a do topo, 2:08 em média.'},
+me:{t:'Seu Stillwind contra os 8 melhores',r:[['Heroic Strikes por minuto','9,7','15,5',1],['Rage ao usar Heroic Strike','73','50',1],['Tempo com a Rage quase cheia','11%','4%',1],['Overpower e Rend por minuto','0','4,3',1],['Bloodthirst, do máximo possível','94%','83%'],['Whirlwind, do máximo possível','90%','83%']],n:'Só a parte antes do Execute. A sua luta durou 3:50 e a do topo, 2:08 em média.'},
 st:[['Whirlwind e Bloodthirst','No cooldown: 8 s e 6 s. Em um alvo, a ordem entre os dois quase não importa: o topo começou por um ou por outro quase igual. Aqui você já está bem'],['Heroic Strike','A partir de 50 de Rage, sem esperar encher. É a sua maior diferença para o topo. Só segure se for faltar Rage para Whirlwind ou Bloodthirst'],['Overpower e Rend','Com menos de 40 de Rage, vá para Battle Stance, use os dois e volte. Sete dos 8 melhores no Stillwind fazem isso, cerca de 2 de cada por minuto'],['Hamstring','Só com Windfury, Whirlwind e Bloodthirst em cooldown e mais de 65 de Rage. O uso varia muito no topo, então deixe por último']],
 ex:'Só Execute. Em 16 kills do topo, ninguém usou Whirlwind nessa fase e só um usou Bloodthirst.',
 mt:[['Primeiro','Whirlwind. Com os dois prontos, o topo começou por ele em 111 de 126 vezes'],['Depois','Bloodthirst'],['Rage sobrando','Cleave no lugar de Heroic Strike, a partir de 50 de Rage. O topo usa de 11 a 16 por minuto']],
@@ -273,35 +273,39 @@ const boss=()=>B.find(b=>b.id==st.boss),T=()=>Math.min(st.dur[st.boss]||boss().t
 const jw=()=>/janela|stun/.test(boss().a),W=()=>Math.min(st.win[st.boss]||(boss().a=='stun'?86:Math.round(T()*.524)),T()-15);
 
 const X=()=>boss().ex*T();
+// Cada evento tem hora (t). No final, vale o gatilho g: [rotulo, texto]; a hora vira so estimativa.
 function plan(){
- const b=boss(),t=T(),fury=st.spec=='fury',air=b.a=='ar'?[.35*t,.6*t]:null;
+ const b=boss(),t=T(),fury=st.spec=='fury',air=b.a=='ar'?[.35*t,.6*t]:null,x=X(),G={};
  let A=t-30,Pp=t-20,R=t-15;
- if(b.a=='30'){A=Math.round(.7*t);Pp=A;R=Math.round(Math.min(.8*t,A+15))}
+ if(b.a=='30'){A=Math.round(.7*t);Pp=A;R=Math.round(Math.min(.8*t,A+15));G[A]=['30%','Boss em 30%'];if(R!=A)G[R]=['+15 s','15 s depois, em Berserker Stance']}
  if(b.a=='ciclo'){A=Pp=Math.floor((t-30)/61)*61;R=A+15}
- if(b.a=='avatar'){A=Pp=t-60;R=A+8}
+ if(b.a=='avatar'){A=Pp=t-60;R=A+8;G[A]=['Avatar','Assim que o Avatar aparecer'];G[R]=['+8 s','Logo depois, em Berserker Stance']}
  if(b.a=='stun'){A=Pp=W()-3;R=W()-1}
- if(b.a=='janela'){const x=Math.round(W()+.25*t);if(x>=180){A=Pp=Math.max(185,x);R=x}else{A=Pp=Math.max(5,W()-Math.round(.133*t));R=A+2}}
+ if(b.a=='janela'){const y=Math.round(W()+.25*t);if(y>=180){A=Pp=R=Math.max(185,y);G[A]=['20%','Crocodilo em Execute, com +20% de dano']}else{A=Pp=R=Math.max(5,W()-Math.round(.133*t));G[A]=['Kathris','Assim que a Kathris aparecer']}}
  const chain=(end,cd,last)=>{const r=[];for(let x=5;;x+=cd){if(air&&x>air[0]-10&&x<air[1]+10)x=Math.round(air[1]+10);if(x>end-cd)break;r.push(x)}r.push(end);if(last>=end+cd)r.push(last);return r};
+ const dw=chain(A,180,t-30);let pt=chain(Pp,120,t-20);
+ if(b.a=='fim'||b.a=='ar'){ // final pela vida do boss
+  const q=b.log&&t-x>=22?20:25,pv=fury&&dw.length>1?dw.at(-2)+180:0;R=Math.round(x);A=q==25?Math.round(x*.9375):R;
+  if(pv>A+2){A=R=Math.round(Math.min(pv,t-15));G[A]=[f(A),'Assim que o Death Wish voltar, já no Execute. Se o boss chegar a 10% antes, use o resto sem esperar']}
+  else{if(fury&&A!=R)G[A]=['25%','Boss em 25%, para já entrar ativo no Execute'];if(!fury)A=R;G[R]=['20%','Assim que o Execute abrir, em Berserker Stance']}
+  dw[dw.length-1]=A;Pp=R+4;pt[pt.length-1]=Pp;if(pt.length>1&&Pp-pt.at(-2)<120)pt.splice(-2,1);
+  G[Pp]=['Execute','Quando a Rage cair abaixo de 40'];
+ }
  const L=[];
- if(fury)L.push({k:'dw',n:'Death Wish',c:'var(--red)',d:30,t:chain(A,180,t-30),m:A});
- L.push({k:'pot',n:'Poção',c:'var(--pot)',d:20,t:chain(Pp,120,t-20),m:Pp});
- if(st.reck)L.push({k:'rk',n:'Recklessness',c:'var(--bone)',d:15,t:[R],m:R});
- if(st.race)L.push({k:'rc',n:st.race=='orc'?'Blood Fury':'Berserking',c:'var(--race)',d:15,t:chain(R,st.race=='orc'?120:180,t-15),m:R});
- const br=[];for(let x=5;x<t-5;x+=60)br.push(x);
- L.push({k:'br',n:'Bloodrage',c:'var(--rage)',d:10,t:br});
- const ev={};L.forEach(l=>l.k!='br'&&l.t.forEach(x=>(ev[x]??=[]).push(l.n)));
- const tk=fury?A:st.reck?R:Pp;ev[tk]?.push('trinkets');Object.values(ev).forEach(a=>{const i=a.indexOf('Poção');if(i>0)a[i]='poção'});
- return{L,A,air,ev:Object.entries(ev).map(([x,n])=>({t:+x,n})).sort((a,b)=>a.t-b.t)};
+ if(fury)L.push({k:'dw',n:'Death Wish',c:'var(--red)',d:30,t:dw});
+ L.push({k:'pot',n:'Mighty Rage',c:'var(--pot)',d:20,t:pt});
+ if(st.reck)L.push({k:'rk',n:'Recklessness',c:'var(--bone)',d:15,t:[R]});
+ if(st.race)L.push({k:'rc',n:st.race=='orc'?'Blood Fury':'Berserking',c:'var(--race)',d:15,t:chain(R,st.race=='orc'?120:180,t-15)});
+ const ev={};L.forEach(l=>l.t.forEach(x=>(ev[x]??=[]).push(l.n)));
+ ev[fury?A:st.reck||st.race?R:Pp]?.push('trinkets');
+ return{L,A,air,ev:Object.entries(ev).map(([x,n])=>({t:+x,n,g:G[x]})).sort((a,b)=>a.t-b.t)};
 }
-const why=(e,p)=>{const t=T(),b=boss();if(e.t<=5)return'Com o tank já na aggro';
+const why=(e,p)=>{const t=T(),b=boss();
+ if(e.g)return e.g[1]+(e.g[0]==f(e.t)?'':`. Perto de ${f(e.t)}`);
+ if(e.t<=5)return'Com o tank já na aggro';
  if(b.a=='ciclo'&&e.t>=p.A&&e.t<=p.A+15)return'Janela sem Crystal Breaker';
- if(b.a=='avatar'&&e.t>=p.A&&e.t<=p.A+8)return'Assim que o Avatar aparecer';
  if(b.a=='stun'&&Math.abs(e.t-W())<4)return'Logo antes do Dreamless Waking: dano dobrado por 10 s';
- if(b.a=='janela'&&e.t<T()-31&&e.t>5)return e.t>=W()?'Execute no crocodilo, com +20% de dano':'Assim que a Kathris aparecer';
- if(b.a=='30'&&e.t==p.A)return'Boss em cerca de 30%';
- if(e.n.includes('Recklessness'))return e.t>=X()-1&&b.a!='janela'?'Berserker Stance e só Execute':'Em Berserker Stance';
- if(e.t>=X()-1&&b.a!='janela')return 'Boss em Execute, faltando '+(t-e.t)+' s';
- return e.t>t-32?'Faltando '+(t-e.t)+' s para o fim':'Voltou do cooldown, use de novo'};
+ return'Voltou do cooldown, use de novo'};
 // skills por boss: [nome, efeito, resposta do warrior, tipo]  i=interromper f=fear s=sair a=alvo b=burst n=nada a fazer d=defensivo
 const SK={
 bandalar:[['Wild Slash','Golpe em cone à frente, a cada 20 s','Fique sempre atrás dele','s'],['Heaven’s Wrath','Marca 3 jogadores, que explodem em 5 s num raio de 10 m','Marcado: afaste-se 10 m e volte com Intercept','s'],['Entangling Roots','Prende por 9 s','Avise o healer se também estiver com Heaven’s Wrath','n'],['Force of Nature','Ondas de Treants','Whirlwind e Cleave assim que o tank juntar','a'],['Thorns Aura','Devolve dano a cada golpe seu','Com pouca vida, pare de bater por alguns segundos','d']],
@@ -436,7 +440,7 @@ const HAS=new Set(['Ring of Last Light','Timbermaw Tunic']);
 const LH=['Lionheart Helm','Blacksmithing ou leilão, perto de 380g em materiais'],LK=['Locket of Forbidden Love','Ravus e Darlissa, Barrow Deeps, 3%'],OG=['Beads of Ogre Might','Quest Falrin’s Vendetta, Dire Maul'],HF=['Howler’s Furs','Pix Xizzix, 75 Tarnished Undermine Real'],DR=['Drake Root Pauldrons','Nythus, Hyjal Summit'],TT=['Timbermaw Tunic','Leatherworking'],FB=['Forest Stalker’s Bracers','Kelm Hargunth, Warsong Outriders Exalted'],GF=['Grips of Fading Life','Ancient of Decay, 6%',1],RG=['Raider Gauntlets','Creeg Bothunk, Darkspear Raiders Exalted'],MC=['Moonsplitter Cord','Anara Chillwind, 6%',1],VW2=['Valiant’s Waistguard','Pix Xizzix, 100 Tarnished Undermine Real'],MK=['Mortal King Legguards','The Wild King, 11%'],BF=['Band of Fallen Ambition','The Wild King, 4%'],RL=['Ring of Last Light','Anara Chillwind, 12%',1],EB=['Engraved Band','Quest Blackmaw Reclamation, Blackmaw Hold'],DJ=['Don Julio’s Band','Alterac Valley, Frostwolf Clan Exalted'],HW=['Heart of Wyrmthalak','Overlord Wyrmthalak, Lower Blackrock Spire, 15%'],GC=['Gnomish Battle Chicken','Só com Engineering 230. Sem ela, Hand of Justice'],SB=['Satyr’s Bow','Zevrim Thornhoof, Dire Maul, 18%'];
 const BIS={
 fury:{n:'BiS de Fury com duas armas',s:'Na simulação, o set de raid faz 1.256 de DPS e o de antes da raid, 1.050.',l:[
-['Arma principal','Dal’Rend’s Sacred Charge',['Deathbringer','Onyxia, 5%'],['Ironfoe','Emperor Dagran Thaurissan, Blackrock Depths, só 1%']],
+['Arma principal','Dal’Rend’s Sacred Charge',['Deathbringer','Onyxia, 5%',0,'Dreadmire Hatchet','Old Gloomlurker, 12%. Transição: equipe junto com a Rumination'],['Ironfoe','Emperor Dagran Thaurissan, Blackrock Depths, só 1%']],
 ['Arma secundária','Dal’Rend’s Tribal Guardian',['Rumination','Time-Lost Battalion, 12%',1],['Persuader','Blacksmithing ou leilão']],
 ['Elmo','Fury Visor',LH,LH],
 ['Colar','Mark of Fordring',LK,OG],
@@ -473,16 +477,16 @@ arms:{n:'BiS de Arms com arma de duas mãos',s:'Na simulação, o set de raid fa
 const has=k=>st.chk[k]??(k.startsWith('bis_')&&HAS.has(k.slice(4)));
 // [id, nome, por que, como conseguir, custo em texto, ouro para a soma]
 const UPS=[
+['wf','Windfury no seu grupo','Falhou em pelo menos 6 das 10 kills. A aba Grupo mostra quando.','Mande a mensagem da aba Grupo para os xamãs.','grátis',0],
+['shd','Ombro','O seu é item level 52. Este dá 11 de força e 17 de agilidade.','Dark Warder’s Pauldrons: Warder Stilgiss, em Blackrock Depths, 26% de chance. Se faltar hit, Truestrike Shoulders, com 1,5%: Pyroguard Emberseer, em Upper Blackrock Spire, 19%.','grátis, só farm',0],
+['weap','As duas armas','As suas são item level 63; estas, 70. Troque as duas juntas: a dupla Dal’Rend dá 50 de attack power, e trocar uma só perde esse bônus. Pela minha conta, uma rende menos de 1% e as duas, cerca de 4%.','Dreadmire Hatchet: Old Gloomlurker, 12% de chance. Rumination: Time-Lost Battalion, 12%. Guarde a primeira na bolsa até cair a segunda.','grátis, nos bosses que você já mata',0],
 ['pot','Mighty Rage e Juju Power','A poção das 23 kills de tops que olhei. O Juju dá 30 de força, contra 25 do seu Elixir of Greater Strength.','Mighty Rage: leilão ou alquimista (2 Gromsblood). Juju Power: junte Winterfall E’ko em Winterspring e troque com Witch Doctor Mau’ari, em Everlook. Precisa da Cache of Mau’ari na bolsa.','1 a 2g por poção; Juju só no farm',20],
 ['ench','Encantar elmo e calça','Arcanum of Rapidity: 1% de velocidade de ataque em cada. Você está sem nenhum.','Termine a quest Elven Legends. Para cada um, leve a Lorekeeper Lydros, em Dire Maul oeste: Libram of Rapidity, 1 Pristine Black Diamond, 2 Large Brilliant Shard e 2 Blood of Heroes. O libram cai em Dire Maul.','cerca de 16g cada',32],
 ['ench2','Encantar colar, capa e bota','Força +5 no colar, Agilidade +5 na capa e 4% de velocidade na bota.','Peça a um enchanter. As receitas do colar e da capa são novas, então confirme antes se ele tem.','cerca de 17g, 12g e até 15g',44],
 ['wrist','Melhorar o encantamento da braçadeira','Superior Strength dá +9 de força; a sua tem +7.','Enchanter com a receita: 6 Illusion Dust e 6 Greater Eternal Essence.','cerca de 21g',21],
 ['stone','Pedra nas armas','Elemental Sharpening Stone: 2% de crítico, no lugar da pedra de +8 de dano.','Leilão ou blacksmith com a receita: 2 Elemental Earth e 3 Dense Stone. Dura 30 min, então guarde para os bosses.','3 a 4g por arma, a cada 30 min',30],
-['shd','Ombro','O seu é item level 52. Dá para trocar sem gastar ouro.','Dark Warder’s Pauldrons: Warder Stilgiss, em Blackrock Depths. Ou Truestrike Shoulders, com 1,5% de hit: Pyroguard Emberseer, em Upper Blackrock Spire, 11% a 19% de chance.','grátis, só farm',0],
-['weap','Arma principal','A sua é item level 63; a dos três tops é 70.','Dreadmire Hatchet: Old Gloomlurker, 12% a 14% de chance. Sem sorte, a Ironwood Blade (item level 65, 1% de hit) é feita por blacksmith e vende no leilão.','grátis no boss; Ironwood perto de 230g em materiais',0],
-['head','Elmo','Lionheart Helm: 18 de força, 2% de hit e 2% de crítico. É o maior salto e o mais caro.','Armorsmith com a receita, ou leilão. Materiais: 80 Thorium Bar, 12 Arcanite Bar, 40 Wicked Claw, 10 Blue Sapphire e 4 Azerothian Diamond.','cerca de 380g em materiais',380],
-['wf','Windfury no seu grupo','Falhou em pelo menos 6 das 10 kills. A aba Grupo mostra quando.','Mande a mensagem da aba Grupo para os xamãs.','grátis',0]];
-const UI={pot:['Mighty Rage Potion','Juju Power'],ench:['Arcanum of Rapidity','Libram of Rapidity'],ench2:['Receita: colar, Força','Receita: capa, Agilidade'],wrist:['Receita: braçadeira, Força'],stone:['Elemental Sharpening Stone'],shd:['Dark Warder’s Pauldrons','Truestrike Shoulders'],weap:['Dreadmire Hatchet','Ironwood Blade'],head:['Lionheart Helm']},CI={flask:'Flask of the Titans',mongoose:'Elixir of the Mongoose',jujup:'Juju Power',jujum:'Juju Might',food:'Smoked Desert Dumplings',stone:'Elemental Sharpening Stone',rage:'Mighty Rage Potion',heal:'Major Healing Potion'};
+['head','Elmo','Lionheart Helm: 18 de força, 2% de hit e 2% de crítico. É o maior salto e o mais caro.','Armorsmith com a receita, ou leilão. Materiais: 80 Thorium Bar, 12 Arcanite Bar, 40 Wicked Claw, 10 Blue Sapphire e 4 Azerothian Diamond.','cerca de 380g em materiais',380]];
+const UI={pot:['Mighty Rage Potion','Juju Power'],ench:['Arcanum of Rapidity','Libram of Rapidity'],ench2:['Receita: colar, Força','Receita: capa, Agilidade'],wrist:['Receita: braçadeira, Força'],stone:['Elemental Sharpening Stone'],shd:['Dark Warder’s Pauldrons','Truestrike Shoulders'],weap:['Dreadmire Hatchet','Rumination'],head:['Lionheart Helm']},CI={flask:'Flask of the Titans',mongoose:'Elixir of the Mongoose',jujup:'Juju Power',jujum:'Juju Might',food:'Smoked Desert Dumplings',stone:'Elemental Sharpening Stone',rage:'Mighty Rage Potion',heal:'Major Healing Potion'};
 const CG=[['Consumíveis',['flask','mongoose','jujup','jujum','food','stone','rage','heal']],['No personagem e no grupo',['hit','zerk','wf','log']],['Só para a Onyxia',['amulet','fire']]];
 // paisagens originais, uma por raid
 const SC={
@@ -506,7 +510,7 @@ const SC={
 <path fill="#f3b46c" d="M560 330c70-16 130 6 200-6s150-10 220 8l-30 16H590z"/>
 <g fill="#4a2018"><path d="M640 342c-4-34 8-54 22-54s26 20 22 54zM688 346c-4-26 7-42 18-42s22 16 18 42zM862 346c-4-38 9-60 25-60s29 22 25 60zM918 348c-3-24 6-38 17-38s20 14 17 38zM836 350c-3-20 5-32 14-32s17 12 14 32z"/></g>
 <path fill="#2a1510" d="M0 336l150-30 110 20 130-34 150 44 160 10 200 2 130-18 170 20v50H0z"/><path fill="#15100d" d="M0 362l220-20 240 22 260-12 240 12 240-20v56H0z"/>`};
-const TG={i:'Pummel',f:'Fear',b:'Cooldowns'},KC={'Death Wish':['dw','var(--red)'],'Poção':['pot','var(--pot)'],'poção':['pot','var(--pot)'],Recklessness:['rk','var(--bone)'],'Blood Fury':['rc','var(--race)'],Berserking:['rc','var(--race)']};
+const TG={i:'Pummel',f:'Fear',b:'Cooldowns'},KC={'Death Wish':['dw','var(--red)'],'Mighty Rage':['pot','var(--pot)'],Recklessness:['rk','var(--bone)'],'Blood Fury':['rc','var(--race)'],Berserking:['rc','var(--race)']};
 const par=id=>LOG.find(l=>l[0]==id)?.[1],li=a=>a.map(x=>`<li>${x}</li>`).join('');
 const bars=(xs,d,t,c,k)=>xs.map(x=>`<div class="b ${k}" style="left:${x/t*100}%;width:${Math.min(d,t-x)/t*100}%;background:${c}"></div>`).join('');
 
@@ -515,7 +519,7 @@ $('nav').innerHTML=VW.map(([i,n,d])=>`<a href="#${i}"><svg class="i" viewBox="0 
 $('kit').innerHTML=KIT.map(([a,b])=>`<div><b>${a}</b><span class="dim">${b}</span></div>`).join('');
 $('cmp').innerHTML=[['Golpes brancos',196,237],['Heroic Strike',73,143],['Execute',111,126],['Bloodthirst',94,94],['Whirlwind',71,119],['Windfury Totem',34,93],['Overpower, Rend e Spearing Strike',3,78],['Sangramento, procs e dinamite',36,99]].map(([n,a,b])=>`<div class="cmp"><strong>${n}</strong><i style="width:${a/2.37}%"></i><em>${a}</em><i class="a" style="width:${b/2.37}%"></i><em>${b}</em></div>`).join('');
 const ck=(id,k,n,d,x='')=>`<label class="ck" for="${id}"><input type="checkbox" id="${id}" data-c="${k}"><span><b>${n}</b>${d?`<span>${d}</span>`:''}</span>${x}</label>`;
-$('ups').innerHTML=UPS.map(([i,n,d,h,c])=>`<div class="ui"><input type="checkbox" id="u-${i}" data-c="up_${i}"><label for="u-${i}"><b>${n}</b><span>${d}</span></label><div>${UI[i]?`<div class="chs">${UI[i].map(x=>wh(x,'','mini')).join('')}</div>`:''}${h}<em>${c[0].toUpperCase()+c.slice(1)}</em></div></div>`).join('');
+$('ups').innerHTML=UPS.map(([i,n,d,h,c,g],k)=>`${!k||!g!=!UPS[k-1][5]?`<h3 class="uh">${g?'Com ouro':'De graça'}</h3>`:''}<div class="ui"><input type="checkbox" id="u-${i}" data-c="up_${i}"><label for="u-${i}"><b>${n}</b><span>${d}</span></label><div>${UI[i]?`<div class="chs">${UI[i].map(x=>wh(x,'','mini')).join('')}</div>`:''}${h}<em>${c[0].toUpperCase()+c.slice(1)}</em></div></div>`).join('');
 $('items').innerHTML=CG.map(([h,ids])=>`<section><h3>${h}</h3>${ids.map(i=>{const c=C.find(c=>c[0]==i);return ck('c-'+i,i,c[1],h[0]=='S'?'':c[2],CI[i]?`<a class="wi ic" href="https://www.wowhead.com/forever/item=${IT[CI[i]][0]}" target="_blank" rel="noopener" aria-label="${CI[i]} no Wowhead">${pic(CI[i])}</a>`:'')}).join('')}</section>`).join('');
 $('lrs').innerHTML=LOG.map(([id,q,d,dw,rk,pt,n])=>{const b=B.find(x=>x.id==id),t=LT[id][0],e=LT[id][1],o=EV[id],df=o==null?'':`<sup class="${q<o?'dn':''}">${q<o?'−':'+'}${Math.abs(q-o)}</sup>`;
 return`<div class="lr"><div><span class="num">${q}</span>${df}</div><div><strong>${b.name}</strong><small>${f(t)}, ${d} de DPS</small></div><div class="tr" role="img" aria-label="Death Wish em ${dw.map(f).join(' e ')}${rk.length?'; Recklessness em '+rk.map(f):''}${pt.length?'; poção em '+pt.map(f).join(' e '):'; sem poção'}"><div class="z" style="${e?`left:${e/t*100}%;right:0`:'left:52.4%;width:31.3%'}"></div>${bars(dw,30,t,'var(--red)','dw')}${bars(rk,15,t,'var(--bone)','rk')}${bars(pt,30,t,'var(--pot)','pot')}</div><p>${n}</p></div>`}).join('');
@@ -535,7 +539,7 @@ function draw(){
  $('race').value=st.race;$('reck').checked=st.reck;$('cd').textContent=b.cd;
  const jan=jw(),wl=W()/t*100,z=jan?`<div class="z" style="left:${wl}%;width:${b.a=='stun'?1000/t:Math.min(31.3,100-wl)}%">${b.a=='stun'?'':'+20%'}</div>`:`<div class="z" style="left:${b.ex*100}%;right:0"></div>`;
  $('pl').innerHTML=z+(p.air?'<div class="z air" style="left:35%;width:25%">No ar</div>':'')+(b.a=='30'?[30]:b.m||[]).map(x=>`<div class="mk" style="left:${100-x}%">${x}%</div>`).join('')+p.L.filter(l=>l.k!='br').map(l=>bars(l.t,l.d,t,l.c,l.k)).join('');
- $('seq').innerHTML=p.ev.map(e=>`<li><span class="num">${f(e.t)}</span><div><div class="it">${e.n.map(n=>KC[n]?`<span><span style="color:${KC[n][1]}">${ic(KC[n][0])}</span>${n[0].toUpperCase()+n.slice(1)}</span>`:'<span>Trinkets</span>').join('')}</div><div class="dim">${why(e,p)}</div></div></li>`).join('');
+ $('seq').innerHTML=p.ev.map(e=>`<li><span class="num${e.g&&/[a-z]{4}/i.test(e.g[0])?' wd':''}">${e.g?e.g[0]:f(e.t)}</span><div><div class="it">${e.n.map(n=>KC[n]?`<span><span style="color:${KC[n][1]}">${ic(KC[n][0])}</span>${n[0].toUpperCase()+n.slice(1)}</span>`:'<span>Trinkets</span>').join('')}</div><div class="dim">${why(e,p)}</div></div></li>`).join('');
  const sk=SK[b.id]||[],row=([n,e,w,k])=>`<div class="sk"><div><b>${n}</b>${TG[k]?`<span class="tag">${TG[k]}</span>`:''}<small>${e}</small></div><div>${w}</div></div>`,G=(h,ks)=>{const a=sk.filter(x=>ks.includes(x[3]));return a.length?`<div class="sg"><h4>${h}</h4>${a.sort((x,y)=>ks.indexOf(x[3])-ks.indexOf(y[3])).map(row).join('')}</div>`:''},o=sk.filter(x=>x[3]=='n');
  $('sks').innerHTML=`<h3>Skills do boss</h3>${G('Sua parte','ifab')}${G('Posição e cuidado','sd')}${o.length?`<details class="more"><summary>${o.length==1?'Mais 1 skill':'Mais '+o.length+' skills'} sem ação direta sua</summary>${o.map(row).join('')}</details>`:''}<details class="more"><summary>Resumo: faça e evite</summary><div class="fe"><div><strong>Faça</strong><ul>${li(b.d)}</ul></div><div class="no"><strong>Evite</strong><ul>${li(b.n)}</ul></div></div></details>`;
  $('vs').innerHTML=s.me?`<h3>${s.me.t}</h3><div class="vh"><span></span><span>Você</span><span>Topo</span></div>${s.me.r.map(([a,x,y,w])=>`<div class="vr${w?' w':''}"><span>${a}</span><b>${x}</b><b>${y}</b></div>`).join('')}<p class="dim">${s.me.n}</p>`:'';$('rt').textContent=s.n;$('rs').textContent=s.s;
@@ -545,11 +549,11 @@ function draw(){
 }
 function bis(){
  const b=BIS[st.spec],one=(n,o,m,id)=>`<div class="ln">${wh(n,o+(IT[n][3]?`. <span class="nb">Item level ${IT[n][3]}</span>`:''),m?'fm':'')}<input type="checkbox" id="${id}" aria-label="Já tenho ${n}" data-c="bis_${n}" ${has('bis_'+n)?'checked':''}></div>`,
- it=([n,o,m,n2,o2],c,i)=>`<div><span class="bl">${c?'Antes da raid':'Raid'}</span>${one(n,o,m,`b${c}-${i}`)}${n2?one(n2,o2,/Stillwind|Decay/.test(o2),`d${c}-${i}`):''}</div>`;
+ it=([n,o,m,n2,o2],c,i)=>`<div><span class="bl">${c?'Antes da raid':'Raid'}</span>${one(n,o,m,`b${c}-${i}`)}${n2?one(n2,o2,/Stillwind|Decay|Gloomlurker/.test(o2),`d${c}-${i}`):''}</div>`;
  $('bn').textContent=b.n;$('bs').textContent=b.s;$('bw').hidden=!!PHOTO;
  $('bl').innerHTML='<div class="bi bt"><div>Slot e peça do seu log</div><div>Raid</div><div>Antes da raid</div></div>'+b.l.map(([s,h,a,c],i)=>`<div class="bi"><div><h3>${s}</h3>${h?`<span class="bl">No seu log</span>${wh(h,'Item level '+IT[h][3],'mini')}`:''}</div>${it(a,0,i)}${a==c?'<div class="dim same"><span class="bl">Antes da raid</span>O mesmo</div>':it(c,1,i)}</div>`).join('');
 }
-function bisn(){const l=BIS[st.spec].l,all=l.flatMap(x=>[[x[2][0],x[2][1],x[2][2]],...(x[2][3]?[[x[2][3],x[2][4],1]]:[])]),g=all.filter(x=>x[2]&&!has('bis_'+x[0]));$('bc').textContent=l.filter(x=>has('bis_'+x[2][0])||x[2][3]&&has('bis_'+x[2][3])).length+' de '+l.length;
+function bisn(){const l=BIS[st.spec].l,all=l.flatMap(x=>[[x[2][0],x[2][1],x[2][2]],...(x[2][3]?[[x[2][3],x[2][4],1]]:[])]),g=all.filter(x=>x[2]&&!has('bis_'+x[0]));$('bc').textContent=l.filter(x=>has('bis_'+x[2][0])||x[2][3]&&!/Transição/.test(x[2][4])&&has('bis_'+x[2][3])).length+' de '+l.length;
  $('bf').innerHTML=g.length?g.map(x=>wh(x[0],x[1].split(/\.|, e uma/)[0])).join(''):'<p>Você já tem tudo o que cai dos bosses que mata.</p>'}
 function count(){bisn();const lf=UPS.filter(u=>!st.chk['up_'+u[0]]);$('upg').textContent='~'+lf.reduce((a,u)=>a+u[5],0)+'g';$('upn').textContent=(UPS.length-lf.length)+' de '+UPS.length;const n=C.filter(c=>st.chk[c[0]]).length;$('cn').textContent=`${n} de ${C.length}`;$('pbar').style.width=n/C.length*100+'%'}
 let tm;
@@ -557,10 +561,10 @@ function tick(){
  const on=!!st.t0;clearInterval(tm);$('pl').classList.toggle('on',on);$('cue').hidden=!on;$('go').textContent=on?'Parar e zerar':'Iniciar luta';if(!on)return;
  const step=()=>{const s=(Date.now()-st.t0)/1000,t=T();if(s>1200){st.t0=0;save();return tick()}
  $('pl').style.setProperty('--p',Math.min(100,s/t*100)+'%');$('clk').textContent=f(Math.floor(s))+' / '+f(t);
- const i=cur.ev.findIndex(e=>e.t>=s-4),e=cur.ev[i],now=e&&e.t<=s;$('cue').classList.toggle('now',!!now);
- $('nx').textContent=e?e.n.join(' + '):s<t?'Execute até o fim':'Passou da duração prevista';$('nin').textContent=e?(now?'agora':'em '+f(Math.ceil(e.t-s))):'';
+ const ev=cur.ev,i=ev.findIndex(e=>e.g||e.t>=s-4),e=ev[i],fin=!!e?.g,now=e&&!fin&&e.t<=s;$('cue').classList.toggle('now',!!now);
+ $('nx').textContent=fin?ev.slice(i).filter(e=>e.g).map(e=>e.g[0]+': '+e.n.join(' + ')).join('. '):e?e.n.join(' + '):s<t?'Execute até o fim':'Passou da duração prevista';$('nin').textContent=fin?'perto de '+f(e.t):e?(now?'agora':'em '+f(Math.ceil(e.t-s))):'';$('cue').classList.toggle('fin',fin);
  const x=boss().ex*t;$('wfr').hidden=!(s<6||s>x-22&&s<x-4);
- [...$('seq').children].forEach((l,j)=>{l.classList.toggle('past',cur.ev[j].t<s-4);l.classList.toggle('cur',j==i)})};
+ [...$('seq').children].forEach((l,j)=>{l.classList.toggle('past',!ev[j].g&&ev[j].t<s-4);l.classList.toggle('cur',fin?j>=i:j==i)})};
  step();tm=setInterval(step,250);
 }
 function route(){const h=location.hash.slice(1),v=VW.some(x=>x[0]==h)?h:'boss';VW.forEach(([i])=>$('v-'+i).hidden=i!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
@@ -572,7 +576,7 @@ $('dur').oninput=e=>setD(+e.target.value);$('less').onclick=()=>setD(T()-15);$('
 $('race').onchange=e=>up({race:e.target.value});$('reck').onchange=e=>up({reck:e.target.checked});$('go').onclick=()=>up({t0:st.t0?0:Date.now()});$('half').onclick=()=>setD(Math.round((Date.now()-st.t0)/500/5)*5);
 document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){st.chk={...st.chk,[c]:e.target.checked};document.querySelectorAll('[data-c]').forEach(x=>{if(x.dataset.c==c)x.checked=e.target.checked});save();count()}});
 $('clr').onclick=()=>{st.chk=Object.fromEntries(Object.entries(st.chk).filter(([k])=>/^(up|bis)_/.test(k)));sync();save();count()};
-$('copy').onclick=async()=>{const x=`${boss().name}, ${st.spec=='fury'?'Fury':'Arms'}, ${f(T())}\n`+cur.ev.map(e=>f(e.t)+' '+e.n.join(' + ')).join('\n');let ok=1;try{await navigator.clipboard.writeText(x)}catch(e){ok=0}$('copy').textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>$('copy').textContent='Copiar plano',1800)};
+$('copy').onclick=async()=>{const x=`${boss().name}, ${st.spec=='fury'?'Fury':'Arms'}, ${f(T())}\n`+cur.ev.map(e=>(e.g&&e.g[0]!=f(e.t)?`${e.g[0]} (perto de ${f(e.t)})`:f(e.t))+' '+e.n.join(' + ')).join('\n');let ok=1;try{await navigator.clipboard.writeText(x)}catch(e){ok=0}$('copy').textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>$('copy').textContent='Copiar plano',1800)};
 const sync=()=>document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!has(e.dataset.c));
 const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}load(d);sync();route();draw();window.claude?.hot?.snapshot?.(()=>st)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

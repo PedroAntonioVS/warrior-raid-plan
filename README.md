@@ -6,7 +6,7 @@ Página de apoio para raid de Warrior Fury e Arms no World of Warcraft: Forever.
 
 ## O que tem
 
-- **Bosses:** hora de cada cooldown, skills com a resposta do warrior e cronômetro ao vivo para 22 bosses.
+- **Bosses:** cooldowns pelo relógio no pull e pela vida do boss no final, skills com a resposta do warrior e cronômetro ao vivo para 22 bosses.
 - **Logs:** parse e cooldowns de cada kill, a partir do Warcraft Logs.
 - **Grupo:** Windfury e outros buffs e debuffs que dependem da raid, sempre da última raid.
 - **Melhorias:** comparação com um Fury do top 30 e lista do que trocar.
