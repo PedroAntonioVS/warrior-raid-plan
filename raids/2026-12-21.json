@@ -1,0 +1,23 @@
+{
+ "data": "2026-12-21",
+ "zona": "Hyjal Summit",
+ "report": "mjpG7BtdfJnx19ry",
+ "fonte": 18,
+ "kills": {
+  "anara": {
+   "fight": 15,
+   "duracao": 158,
+   "parse": 75
+  },
+  "minderel": {
+   "fight": 28,
+   "duracao": 342,
+   "parse": 88
+  },
+  "stillwind": {
+   "fight": 32,
+   "duracao": 271,
+   "parse": 38
+  }
+ }
+}

@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Confere os arquivos de raids/ antes de subir. Uso: python3 conferir.py"""
+import json, re, sys
+from pathlib import Path
+
+RAIZ = Path(__file__).parent
+guia = (RAIZ / "guia.js").read_text()
+BOSSES = set(re.findall(r"^\['([a-z]+)','(?:Hyjal|Barrow|Onyxia)", guia, re.M))
+ITENS = set(re.findall(r"'([^']+)':\[\d+,'", guia))
+erros, avisos = [], []
+
+
+def confere(nome, r, ultima):
+    e = lambda t: erros.append(f"{nome}: {t}")
+    for c in ("data", "zona", "report", "kills"):
+        if c not in r:
+            e(f"falta {c}")
+    if not nome.startswith(r.get("data", "?")):
+        e("a data não bate com o nome do arquivo")
+    dele = r.get("presente", True)
+    for b, k in r.get("kills", {}).items():
+        if b not in BOSSES:
+            e(f"boss desconhecido: {b}")
+        t = k.get("duracao", 0)
+        if not 30 <= t <= 1200:
+            e(f"{b}: duração {t} em segundos parece errada")
+        if dele and not 0 <= k.get("parse", -1) <= 100:
+            e(f"{b}: falta o parse, de 0 a 100")
+        horas = [k.get("execute") or 0] + [x for c in ("deathWish", "recklessness", "pocao") for x in k.get(c, [])]
+        horas += [x for trecho in k.get("semWindfury", []) for x in trecho]
+        if any(not 0 <= x <= t + 1 for x in horas):
+            e(f"{b}: há horário fora da luta")
+        if any(a >= z for a, z in k.get("semWindfury", [])):
+            e(f"{b}: trecho sem Windfury invertido")
+        if ultima:
+            for c in ("dps", "execute", "deathWish", "recklessness", "pocao", "semWindfury"):
+                if c not in k:
+                    e(f"{b}: falta {c}, usado nas abas Logs e Grupo")
+    comp = r.get("comparacao")
+    if comp and comp["boss"] not in r["kills"]:
+        e("comparacao usa um boss que não está em kills")
+    for item in r.get("gear", {}).values():
+        if item not in ITENS:
+            avisos.append(f"{nome}: {item} não está em guia.js, então aparece sem foto e sem link")
+    if ultima:
+        for c in ("pocao", "destaques", "grupo", "gear"):
+            if c not in r:
+                e(f"falta {c} na última raid")
+
+
+lista = json.loads((RAIZ / "raids/index.json").read_text())
+raids = {n: json.loads((RAIZ / "raids" / n).read_text()) for n in lista}
+for solto in {p.name for p in (RAIZ / "raids").glob("*.json")} - {*lista, "index.json"}:
+    erros.append(f"{solto} existe, mas não está em raids/index.json")
+dele = [n for n in raids if raids[n].get("presente", True)]
+ultima = max(dele, key=lambda n: raids[n]["data"])
+for n, r in raids.items():
+    confere(n, r, n == ultima)
+if "claude.ai/" in "".join(p.read_text() for p in RAIZ.rglob("*") if p.suffix in {".html", ".js", ".json", ".md"}):
+    erros.append("há um link privado do Claude nos arquivos públicos")
+print("\n".join(["ERRO " + x for x in erros] + ["aviso " + x for x in avisos]) or f"Tudo certo: {len(raids)} raids, última em {raids[ultima]['data']}.")
+sys.exit(bool(erros))

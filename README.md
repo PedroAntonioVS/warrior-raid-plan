@@ -1,38 +1,64 @@
 # Plano de raid do Warrior
 
-Página de apoio para raid de Warrior Fury e Arms no World of Warcraft: Forever.
+Plano de raid para Warrior Fury e Arms no World of Warcraft Forever, feito para subir o parse.
 
-**Site:** https://pedroantoniovs.github.io/warrior-raid-plan/
+**Abrir:** https://pedroantoniovs.github.io/warrior-raid-plan/
 
-## O que tem
-
-- **Bosses:** cooldowns pelo relógio no pull e pela vida do boss no final, skills com a resposta do warrior e cronômetro ao vivo para 22 bosses.
-- **Logs:** parse e cooldowns de cada kill, a partir do Warcraft Logs.
-- **Grupo:** Windfury e outros buffs e debuffs que dependem da raid, sempre da última raid.
-- **Melhorias:** comparação com um Fury do top 30 e lista do que trocar.
-- **Rotação** e **Checklist** pré-raid.
-
-## Como mexer
-
-Tudo está em `index.html`, sem build. As fotos e os detalhes dos itens vêm do Wowhead, pelo script oficial de tooltips. Os dados ficam no começo do script:
-
-| Constante | Conteúdo |
+| Aba | O que mostra |
 | --- | --- |
-| `B` | Bosses, com o que fazer, o que evitar e o momento dos cooldowns |
-| `SK` | Skills de cada boss e a resposta do warrior |
-| `LT` | Duração da kill e início do Execute, em segundos |
-| `LOG` | Parse, DPS e horários dos cooldowns do último log |
-| `WF` | Trechos sem Windfury na última raid, em segundos |
-| `ASK` | O que combinar com cada função e a mensagem pronta |
-| `EV` | Parse da kill anterior |
-| `BIS` | Listas BiS de Fury e Arms, com a origem de cada peça |
-| `HAS` | Peças que já vêm marcadas na aba BiS |
-| `IT` | Itens: id no Wowhead, ícone, qualidade, item level e desenho reserva |
-| `PHOTO` | 1 carrega as fotos do Wowhead; 0 usa só os desenhos |
+| Bosses | Hora de cada cooldown, skills do boss com a resposta do warrior e cronômetro ao vivo |
+| Logs | Parse por boss, uso de cooldowns e histórico das últimas raids |
+| Grupo | Buffs que dependem dos outros, sempre só da última raid |
+| Melhorias | O que trocar, onde conseguir e quanto custa |
+| BiS | Lista de Fury com duas armas e de Arms com arma de duas mãos |
+| Rotação | Prioridade, Rage e comparação com o topo |
+| Checklist | O que conferir antes de entrar |
 
-Para ver no computador, abra o `index.html` no navegador. Ajustes e checklist ficam salvos só no navegador de quem usa.
+## Arquivos
 
-As fontes estão no rodapé da página. Projeto de fã, sem vínculo com a Blizzard Entertainment.
+| Arquivo | Conteúdo |
+| --- | --- |
+| `raids/AAAA-MM-DD.json` | Tudo o que veio do log de uma raid |
+| `raids/index.json` | Lista das raids |
+| `guia.js` | O que vale para qualquer raid: bosses, skills, rotação, BiS e melhorias |
+| `app.js` | Código que lê os arquivos e desenha a página |
+| `index.html` | Estrutura e visual |
+| `conferir.py` | Procura erros nos arquivos das raids |
+
+## Adicionar uma raid
+
+1. Crie `raids/AAAA-MM-DD.json`. Copie a última raid completa e troque os números.
+2. Coloque o nome do arquivo em `raids/index.json`.
+3. Rode `python3 conferir.py`. Ele avisa se faltar algo ou se um horário cair fora da luta.
+4. Suba os arquivos. Não é preciso mexer no código.
+
+A página calcula sozinha os títulos, o parse médio, a diferença para a kill anterior, o histórico, o tempo sem Windfury e a duração usada no plano de cada boss.
+
+### Campos
+
+Os horários são em segundos desde o início da luta.
+
+| Campo | Uso |
+| --- | --- |
+| `data`, `zona`, `report`, `fonte` | Dia, raid, código do Warcraft Logs e número do jogador no log |
+| `presente` | `false` quando o log é do grupo e o jogador não estava. Só a duração é usada |
+| `pocao` | Nome e duração da poção usada |
+| `kills` | Um item por boss: `duracao`, `execute` (início abaixo de 20%, ou `null` se não houve), `parse`, `dps`, `deathWish`, `recklessness`, `pocao`, `leitura`, `semWindfury` e `windfuryDuvida` |
+| `notasDoPlano` | Frase extra no plano de um boss |
+| `destaques` | Os três avisos no topo da aba Logs |
+| `grupo` | `numeros`, `pedidos`, `bom` e `suaParte`, da aba Grupo |
+| `comparacao` | DPS por fonte contra um jogador do topo |
+| `rotacao` | Comparação com o topo na aba Rotação, por spec |
+| `gear` | Peça usada em cada slot. As que estão na BiS já aparecem marcadas |
+| `checklist` | Troca o texto de um item do checklist |
+
+Se a raid nova não tiver `comparacao`, `rotacao` ou `gear`, a página usa a mais recente que tiver e diz a data.
+
+Uma raid antiga pode ter só `duracao` e `parse` em cada boss.
+
+## Testar no computador
+
+A página lê arquivos, então precisa de um servidor local: `python3 -m http.server` e depois http://localhost:8000.
 
 ## Como os logs são lidos
 
@@ -43,3 +69,7 @@ Os números da aba Rotação vêm do Warcraft Logs, evento por evento, e não de
 - **Sweeping Strikes:** início e fim reais do buff. Cada dano extra é ligado ao golpe que gastou a carga. Golpe branco e Windfury também gastam.
 - **Páginas:** a tela de eventos mostra 300 linhas por vez, então é preciso seguir as próximas páginas.
 - **Comparação:** topo, parse mediano e a própria luta, no mesmo boss. Duração, gear e Windfury mudam o resultado, então os números indicam hábito, não DPS ganho.
+
+## Observações
+
+As fotos e os detalhes dos itens vêm do Wowhead, pelo script oficial de tooltips. Ajustes e checklist ficam salvos só no navegador de quem usa. As fontes estão no rodapé da página. Projeto de fã, sem vínculo com a Blizzard Entertainment.

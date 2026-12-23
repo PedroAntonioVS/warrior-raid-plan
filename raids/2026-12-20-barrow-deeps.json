@@ -1,0 +1,20 @@
+{
+ "data": "2026-12-20",
+ "zona": "Barrow Deeps",
+ "report": "YRmVQH9Aj6FaXdyb",
+ "presente": false,
+ "kills": {
+  "chillhowl": {
+   "duracao": 160
+  },
+  "amethrax": {
+   "duracao": 194
+  },
+  "khalith": {
+   "duracao": 220
+  },
+  "tangleclaw": {
+   "duracao": 258
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "data": "2026-12-17",
+ "zona": "Hyjal Summit",
+ "report": "LbCpjXJx9gcWTm2z",
+ "fonte": 8,
+ "kills": {
+  "battalion": {
+   "fight": 5,
+   "duracao": 403,
+   "parse": 21
+  },
+  "sylvestris": {
+   "fight": 16,
+   "duracao": 495,
+   "parse": 8
+  },
+  "gharalis": {
+   "fight": 24,
+   "duracao": 375,
+   "parse": 80
+  },
+  "kathris": {
+   "fight": 31,
+   "duracao": 335,
+   "parse": 29
+  }
+ }
+}

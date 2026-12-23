@@ -1,0 +1,298 @@
+{
+ "data": "2026-12-22",
+ "zona": "Hyjal Summit",
+ "report": "bxprV8YvkTDNzKCc",
+ "fonte": 33,
+ "pocao": {
+  "nome": "Major Frenzy",
+  "dura": 30
+ },
+ "kills": {
+  "decay": {
+   "fight": 14,
+   "duracao": 135,
+   "execute": 119,
+   "parse": 95,
+   "dps": 704,
+   "deathWish": [114],
+   "recklessness": [117],
+   "pocao": [116],
+   "leitura": "Tudo junto no Execute. Repita isso.",
+   "semWindfury": []
+  },
+  "minderel": {
+   "fight": 51,
+   "duracao": 275,
+   "execute": 249,
+   "parse": 93,
+   "dps": 732,
+   "deathWish": [14, 246],
+   "recklessness": [248],
+   "pocao": [249],
+   "leitura": "Um Death Wish no pull e tudo de novo no final.",
+   "semWindfury": [
+    [84, 130]
+   ]
+  },
+  "anara": {
+   "fight": 45,
+   "duracao": 153,
+   "execute": 123,
+   "parse": 79,
+   "dps": 671,
+   "deathWish": [7],
+   "recklessness": [],
+   "pocao": [],
+   "leitura": "Death Wish no pull é aceitável aqui. Faltaram Recklessness e poção no Execute.",
+   "semWindfury": [
+    [97, 153]
+   ]
+  },
+  "gloomlurker": {
+   "fight": 9,
+   "duracao": 240,
+   "execute": 206,
+   "parse": 78,
+   "dps": 675,
+   "deathWish": [17, 205],
+   "recklessness": [],
+   "pocao": [18, 221],
+   "leitura": "Death Wish e poção certos nas duas pontas.",
+   "semWindfury": [
+    [55, 103]
+   ]
+  },
+  "battalion": {
+   "fight": 19,
+   "duracao": 223,
+   "execute": 210,
+   "parse": 77,
+   "dps": 600,
+   "deathWish": [6, 188],
+   "recklessness": [],
+   "pocao": [],
+   "leitura": "Death Wish bom. Faltou poção.",
+   "semWindfury": [
+    [126, 184]
+   ]
+  },
+  "kathris": {
+   "fight": 36,
+   "duracao": 251,
+   "execute": 151,
+   "parse": 66,
+   "dps": 560,
+   "deathWish": [8, 211],
+   "recklessness": [148],
+   "pocao": [149],
+   "leitura": "Recklessness no Execute, mas sem Death Wish. Junte os dois no final.",
+   "semWindfury": [
+    [0, 93],
+    [103, 156]
+   ]
+  },
+  "sylvestris": {
+   "fight": 26,
+   "duracao": 232,
+   "execute": 200,
+   "parse": 65,
+   "dps": 698,
+   "deathWish": [6, 192],
+   "recklessness": [],
+   "pocao": [197],
+   "leitura": "Cooldowns certos no final.",
+   "semWindfury": [
+    [187, 232]
+   ],
+   "windfuryDuvida": "duvidosa"
+  },
+  "gharalis": {
+   "fight": 31,
+   "duracao": 233,
+   "execute": null,
+   "parse": 65,
+   "dps": 565,
+   "deathWish": [8, 205],
+   "recklessness": [],
+   "pocao": [],
+   "leitura": "Dois Death Wish, bom. Em 3:05 o segundo pegaria o Execute com +20%. Faltou poção.",
+   "semWindfury": [
+    [0, 69]
+   ],
+   "windfuryDuvida": "provável"
+  },
+  "stillwind": {
+   "fight": 57,
+   "duracao": 230,
+   "execute": 169,
+   "parse": 61,
+   "dps": 618,
+   "deathWish": [165],
+   "recklessness": [],
+   "pocao": [],
+   "leitura": "Cabiam dois Death Wish e duas poções, como fizeram os 4 tops que olhei.",
+   "semWindfury": [
+    [96, 230]
+   ]
+  },
+  "bandalar": {
+   "fight": 1,
+   "duracao": 222,
+   "execute": 189,
+   "parse": 35,
+   "dps": 684,
+   "deathWish": [41],
+   "recklessness": [52],
+   "pocao": [107],
+   "leitura": "Gastar nos Treants é o que 3 de 4 tops fazem. Aqui a diferença é a força dos golpes.",
+   "semWindfury": []
+  }
+ },
+ "notasDoPlano": {
+  "gharalis": "Na sua, de 3:53, cabem dois: um no pull e outro em 3:05, que pega o Execute do crocodilo com +20% de dano.",
+  "kathris": "No seu log o Execute abriu em 2:31, bem antes do fim, então há tempo de juntar Recklessness com o segundo Death Wish.",
+  "council": "No dia 22, um Maul do Baelin matou você em um golpe em 0:53, logo após o tank cair."
+ },
+ "destaques": [
+  {
+   "titulo": "Dois Death Wish no Stillwind",
+   "texto": "Os 4 tops com kill entre 3:17 e 4:15 usaram dois, com duas poções."
+  },
+  {
+   "titulo": "Mighty Rage em todo boss",
+   "texto": "Faltou poção em 4 das 10 kills: Battalion, Gharalis, Anara e Stillwind. Nas outras você tomou Major Frenzy; o topo usa Mighty Rage, que também dá Rage."
+  },
+  {
+   "titulo": "O que já está bom",
+   "texto": "95% do tempo ativo, Bloodrage no cooldown, só 4% da Rage de habilidades perdida e nenhuma morte nas kills."
+  }
+ ],
+ "grupo": {
+  "numeros": [
+   ["8,6%", "do seu dano veio do Windfury; em três tops, 9% a 13%"]
+  ],
+  "pedidos": [
+   {
+    "nome": "Windfury",
+    "quem": "Xamãs: Moltin e Jyndø",
+    "porque": "Windfury e Flametongue não acumulam: um anula o outro. O Flametongue aparece no lugar dele em seis das oito falhas. No Gharalis e no Sylvestris não aparece: ali, a causa provável é distância do totem.",
+    "mensagem": "Combinem para o melee ficar sempre no Windfury, sem Flametongue perto da gente? Quando o boss andar, recoloca o totem, e confere antes dos 20%. No Stillwind ficamos sem do 1:36 até o fim."
+   },
+   {
+    "nome": "Faerie Fire",
+    "quem": "Druida: Elaris",
+    "porque": "Reduz a armadura do boss. Não apareceu no Bandalar e ficou em 51% no Minderel, 52% no Stillwind e 67% no Gloomlurker. Nas outras, passou de 80%.",
+    "mensagem": "Consegue manter Faerie Fire no boss a luta toda? No Minderel e no Stillwind ficou só metade do tempo."
+   },
+   {
+    "nome": "Curse of Recklessness",
+    "quem": "Warlocks: Lörd Abomy e Odahz",
+    "porque": "Também reduz a armadura, mas aumenta o ataque do boss, então os tanks precisam topar. Só esteve em 3 das 10 kills. O Järgen já cobre Curse of the Elements.",
+    "mensagem": "Um de vocês pode manter Curse of Recklessness no boss, se os tanks toparem? O Järgen segue com Elements."
+   },
+   {
+    "nome": "Leader of the Pack",
+    "quem": "Druida em forma de fera, provavelmente Elaris",
+    "porque": "Dá 3% de crítico para a raid. Você teve o buff em 4 das 10 kills. Se ele precisar curar, a cura vem primeiro.",
+    "mensagem": "Quando não precisar curar, dá para ficar em forma de fera perto da raid? O Leader of the Pack dá 3% de crítico para todo o melee."
+   }
+  ],
+  "bom": [
+   ["Battle Shout", "93% a 100% em todas as kills"],
+   ["Sunder Armor", "86% a 100% no boss"],
+   ["Blessing of Might e Kings", "100% em todas as kills"]
+  ],
+  "suaParte": "Você entrou sem flask nas três primeiras kills: Bandalar, Old Gloomlurker e Ancient of Decay. Do Time-Lost Battalion em diante, ficou ativo."
+ },
+ "comparacao": {
+  "titulo": "O topo bate mais forte com os mesmos botões",
+  "boss": "stillwind",
+  "topo": {
+   "quem": "Fury do top 30",
+   "duracao": 220,
+   "dps": 987,
+   "link": "https://forever.warcraftlogs.com/reports/6kvL3G2gzqjwxWC8?fight=35&type=damage-done&source=14"
+  },
+  "fontes": [
+   ["Golpes brancos", 196, 237],
+   ["Heroic Strike", 73, 143],
+   ["Execute", 111, 126],
+   ["Bloodthirst", 94, 94],
+   ["Whirlwind", 71, 119],
+   ["Windfury Totem", 34, 93],
+   ["Overpower, Rend e Spearing Strike", 3, 78],
+   ["Sangramento, procs e dinamite", 36, 99]
+  ]
+ },
+ "rotacao": {
+  "fury": {
+   "titulo": "Seu Stillwind contra os 8 melhores",
+   "linhas": [
+    {
+     "nome": "Heroic Strikes por minuto",
+     "voce": "9,7",
+     "topo": "15,5",
+     "pior": true
+    },
+    {
+     "nome": "Rage ao usar Heroic Strike",
+     "voce": "73",
+     "topo": "50",
+     "pior": true
+    },
+    {
+     "nome": "Tempo com a Rage quase cheia",
+     "voce": "11%",
+     "topo": "4%",
+     "pior": true
+    },
+    {
+     "nome": "Overpower e Rend por minuto",
+     "voce": "0",
+     "topo": "4,3",
+     "pior": true
+    },
+    {
+     "nome": "Bloodthirst, do máximo possível",
+     "voce": "94%",
+     "topo": "83%",
+     "pior": false
+    },
+    {
+     "nome": "Whirlwind, do máximo possível",
+     "voce": "90%",
+     "topo": "83%",
+     "pior": false
+    }
+   ],
+   "nota": "Só a parte antes do Execute. A sua luta durou 3:50 e a do topo, 2:08 em média.",
+   "frases": {
+    "Whirlwind e Bloodthirst": "Aqui você já está bem",
+    "Heroic Strike": "É a sua maior diferença para o topo"
+   },
+   "erro": "Segurar Rage. No Stillwind a sua média foi 61, e a do topo, 45."
+  }
+ },
+ "gear": {
+  "Arma principal": "Dal’Rend’s Sacred Charge",
+  "Arma secundária": "Dal’Rend’s Tribal Guardian",
+  "Elmo": "Fury Visor",
+  "Colar": "Mark of Fordring",
+  "Ombro": "Razorsteel Shoulders",
+  "Capa": "Cape of the Black Baron",
+  "Peito": "Timbermaw Tunic",
+  "Braçadeira": "Battleborn Armbraces",
+  "Luva": "Devilsaur Gauntlets",
+  "Cinto": "Frost Giant Belt",
+  "Calça": "Devilsaur Leggings",
+  "Bota": "Ribsteel Footguards",
+  "Anel 1": "Ring of Last Light",
+  "Anel 2": "Cutthroat’s Signet",
+  "Trinket 1": "Blackhand’s Breadth",
+  "Trinket 2": "Rune of the Guard Captain",
+  "À distância": "Flightblade Throwing Axe"
+ },
+ "checklist": {
+  "flask": "Antes do primeiro boss: no dia 22 você só tomou a partir do quarto"
+ }
+}
