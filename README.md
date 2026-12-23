@@ -14,7 +14,7 @@ Página de apoio para raid de Warrior Fury e Arms no World of Warcraft: Forever.
 
 ## Como mexer
 
-Tudo está em `index.html`, sem build nem dependências. Os dados ficam no começo do script:
+Tudo está em `index.html`, sem build. As fotos e os detalhes dos itens vêm do Wowhead, pelo script oficial de tooltips. Os dados ficam no começo do script:
 
 | Constante | Conteúdo |
 | --- | --- |
@@ -27,6 +27,8 @@ Tudo está em `index.html`, sem build nem dependências. Os dados ficam no come�
 | `EV` | Parse da kill anterior |
 | `BIS` | Listas BiS de Fury e Arms, com a origem de cada peça |
 | `HAS` | Peças que já vêm marcadas na aba BiS |
+| `IT` | Itens: id no Wowhead, ícone, qualidade, item level e desenho reserva |
+| `PHOTO` | 1 carrega as fotos do Wowhead; 0 usa só os desenhos |
 
 Para ver no computador, abra o `index.html` no navegador. Ajustes e checklist ficam salvos só no navegador de quem usa.
 

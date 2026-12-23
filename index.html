@@ -148,6 +148,11 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 </div>
 
 <style>
+.wi{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;min-height:44px}.wi b{display:block;line-height:1.25}.wi small{display:block;font-size:15px;line-height:1.35;color:var(--dim);margin-top:2px}.wi:hover b{text-decoration:underline;text-decoration-color:var(--war);text-underline-offset:3px}.wi.fm small{color:var(--war)}
+.pc{position:relative;flex:none;width:48px;height:48px;border:2px solid var(--q);border-radius:8px;background:#0e0a08;color:var(--q);display:grid;place-items:center;overflow:hidden}.pc svg{width:26px;height:26px;stroke-width:1.700}.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.q1{--q:#a99a89}.q2{--q:#4fae52}.q3{--q:#4b93dc}.q4{--q:#a667e0}
+.mini .pc{width:32px;height:32px;border-width:1.500px;border-radius:6px}.mini .pc svg{width:18px;height:18px}.mini b{font-weight:500;font-size:16px}.mini{gap:10px}
+.wi>span:last-child{flex:1}.chs .wi>span:last-child{flex:none}.nb{white-space:nowrap}.chs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px}
 .cmp{display:grid;grid-template-columns:210px minmax(0,1fr) 46px;gap:4px 16px;align-items:center;padding:11px 0}.cmp strong{grid-row:span 2;font-weight:500;line-height:1.3}
 .cmp i{height:11px;border-radius:0 6px 6px 0;background:var(--war)}.cmp i.a{background:var(--bone)}.cmp em{font-style:normal;font-size:15px;line-height:1;text-align:right;font-variant-numeric:lining-nums tabular-nums}
 #cmp{margin:16px 0 56px}.up{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:56px}
@@ -167,19 +172,19 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 
 <style>
 .bh{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
-.bi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:10px 32px;padding:18px 0;border-top:1px solid var(--line)}
-.bi>div:first-child b{display:block;font-size:19px;line-height:1.25}.bi small{display:block;font-size:15px;line-height:1.4;color:var(--dim)}
-.bi label{display:flex;gap:12px;cursor:pointer}.bi label b{display:block;line-height:1.3}.bi label .fm{color:var(--war)}.bi :checked+span{opacity:.5}
+.bi{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:10px 36px;padding:18px 0;border-top:1px solid var(--line)}.bi h3{font-size:22px;margin-bottom:8px}
+.ln{display:flex;gap:12px;align-items:center}.ln .wi{flex:1}.ln+.ln{margin-top:14px}.ln:has(:checked) .wi{opacity:.5}
+#bf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 28px;margin:16px 0 40px}
 .bt{border:0;padding:0 0 8px;color:var(--dim);font-weight:700}.bl{display:none}
-@media(max-width:700px){.bt{display:none}.bi{grid-template-columns:minmax(0,1fr);gap:12px}.bl{display:block;font-size:15px;color:var(--dim)}}
+@media(max-width:700px){.bt{display:none}.bi{grid-template-columns:minmax(0,1fr);gap:14px}.bl{display:block;font-size:15px;color:var(--dim);margin-bottom:4px}}
 </style>
 <div id="v-bis" class="w pg" hidden>
 <div class="bh"><h2 id="bn"></h2><div class="spec" role="group" aria-label="Lista"><button data-spec="fury">Fury</button><button data-spec="arms">Arms 2H</button></div></div>
-<p class="lead" id="bs"></p>
+<p class="lead" id="bs"></p><p class="lead" id="bw" style="font-size:16px">Toque em um item para abrir no Wowhead. As fotos reais e os atributos ao passar o mouse aparecem no <a href="https://pedroantoniovs.github.io/warrior-raid-plan/#bis" target="_blank" rel="noopener">site público</a>.</p>
 <div class="st" style="margin:26px 0 12px"><div><span class="num" id="bc"></span>peças de raid que você já tem</div></div>
-<p id="bf" style="max-width:70ch;margin-bottom:34px"></p>
+<h3>Caem de bosses que você já mata</h3><div id="bf"></div>
 <div id="bl"></div>
-<p class="lead" style="font-size:16px">Marque o que já tem; o que estava no seu log de 22 de dezembro já vem marcado. Ao trocar peças, confira se continua com 8% de hit. Chances de drop são amostras de 20 de dezembro.</p></div>
+<p class="lead" style="font-size:16px">Marque o que já tem; o que estava no seu log de 22 de dezembro já vem marcado. Ao trocar peças, confira se continua com 8% de hit. As chances de drop são amostras do Wowhead, vistas em 23 de dezembro.</p></div>
 
 <style>
 .rb{position:relative;height:40px;margin:66px 0 62px;background:linear-gradient(90deg,#3d1b15,#c9432c);border-radius:20px}.rb i{position:absolute;inset-block:0;border-left:2px solid var(--bg)}
@@ -196,14 +201,14 @@ dialog::backdrop{background:#0b0806cc}.dh{display:flex;justify-content:space-bet
 
 <style>
 .ch{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:flex-end;justify-content:space-between}.ch .num{font-size:30px}.pb{height:6px;border-radius:3px;background:var(--line);margin:20px 0 40px;overflow:hidden}.pb div{height:100%;background:var(--war);transition:width .2s}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px 56px}.cg h3{margin-bottom:10px}.cg .ck{align-items:flex-start}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 56px}.cg h3{margin-bottom:10px}.cg .ck{align-items:flex-start}.ck .ic{margin-left:auto;flex:none;min-height:0}.ck .ic .pc{width:40px;height:40px}
 </style>
 <div id="v-check" class="w pg" hidden>
 <div class="ch"><h2>Antes de entrar</h2><div style="display:flex;gap:18px;align-items:center"><span class="num" id="cn"></span><button class="btn" id="clr">Desmarcar tudo</button></div></div>
 <div class="pb"><div id="pbar"></div></div><div class="cg" id="items"></div></div>
 </main>
 
-<footer class="w" style="padding-block:18px 34px;border-top:1px solid var(--line);font-size:15px"><details><summary>Fontes e limites</summary><div class="dim" style="max-width:84ch;padding:6px 0 10px"><p>As raids abriram em 9 de dezembro de 2026, e as rotações publicadas ainda são preliminares. Os horários do plano são calculados pelos cooldowns e pela duração da luta. Nos bosses que você já matou, as fases vêm do seu log. Os usos de Intercept e Hamstring são sugestões minhas a partir do kit da classe.</p><p style="margin-top:10px">Fontes: <a href="https://timesaver.gg/guides/wow-forever/warrior/fury/rotation">Timesaver</a>, <a href="https://classicwowforever.com/raid-guides/warrior/fury/">Classic WoW Forever</a>, <a href="https://www.wowhead.com/forever/guide/classes/warrior/arms/rotation-cooldowns-pve-dps">Wowhead</a>, <a href="https://mobalytics.gg/wow-forever/classes/fury-warrior-guide">Mobalytics</a>, <a href="https://wofwforever.com/en/guides/wow-forever-warrior-dps-rotation/">WofWForever</a>, <a href="https://mmonster.co/wow-forever/guides/raids/hyjal-summit">MMOnster</a>, <a href="https://mmonerds.com/guides/hyjal-summit-raid-guide-wow-forever/">MMONerds</a>, <a href="https://skycoach.gg/blog/wow-forever/articles/hyjal-summit-raid-guide">Skycoach</a>, <a href="https://outputlag.com/guides/wow-forever-barrow-deeps-raid-guide/">OutputLag</a>, <a href="https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-onyxia-raid-guide/">LepreStore</a>, <a href="https://rankedboost.com/world-of-warcraft/forever/raids/hyjal-summit/">RankedBoost</a>, <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market (Barrow Deeps)</a>, <a href="https://classicwowforever.com/boss-guides/kathris-the-haunted/">Classic WoW Forever (guias de boss)</a>, <a href="https://maxdps.com/forever/warrior/abilities">MaxDPS</a>, <a href="https://mobalytics.gg/wow-forever/raids/gharalis-the-abyssal-boss-guide">Mobalytics (Gharalis)</a>, <a href="https://mobalytics.gg/wow-forever/raids/council-of-thorns-boss-guide">Mobalytics (Council)</a>, <a href="https://conquestcapped.com/guides/wow-forever/council-of-thorns/">ConquestCapped (Council)</a>, <a href="https://classicwowforever.com/boss-guides/nythus-the-dreambound/">Classic WoW Forever (Nythus)</a>, <a href="https://umbralmarket.com/forever/guides/hyjal-summit/the-wild-king">Umbral Market (The Wild King)</a>, <a href="https://forever.warcraftlogs.com/zone/rankings/3002?class=Warrior&spec=Fury">ranking de Fury no Warcraft Logs</a>, <a href="https://www.method.gg/wow-forever/raids/hyjal-summit/gharalis-the-abyssal">Method (Gharalis)</a>. <a href="https://rankedboost.com/world-of-warcraft/forever/buffs/raid-buffs/">RankedBoost (buffs)</a>, <a href="https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-raid-buffs/">LepreStore (buffs)</a>, <a href="https://warcraft.wiki.gg/wiki/CoR">Warcraft Wiki</a>, <a href="https://willocompanion.com/articles/arcanum-of-rapidity-wow-forever">Willo Companion</a>, <a href="https://rankedboost.com/world-of-warcraft/forever/enchants/arcanum-of-rapidity/">RankedBoost (Arcanum)</a>, <a href="https://kovarel.com/wow-forever/guides/enchants">Kovarel</a>, <a href="https://wowforeverbuilds.com/professions/enchanting/recipes">WoW Forever Builds</a>, <a href="https://tech.yahoo.com/gaming/articles/best-raid-consumables-wow-forever-200207541.html">Yahoo Tech</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-fury-warrior-bis/">ConquestCapped (BiS)</a>, <a href="https://outof.games/realms/forever/item/12640-lionheart-helm/">Out of Games</a>, <a href="https://www.wowhead.com/forever/item=278227/dreadmire-hatchet">Wowhead (Dreadmire)</a>, <a href="https://timesaver.gg/tools/wow-forever/bis/warrior/fury">Timesaver (BiS)</a>, <a href="https://sixtysim.com/guides/warrior/fury/gear/">SixtySim (Fury)</a>, <a href="https://sixtysim.com/guides/warrior/arms/gear/">SixtySim (Arms)</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-arms-warrior-bis/">ConquestCapped (Arms)</a>, <a href="https://www.icy-veins.com/wow-forever/arms-warrior-melee-dps-pve-gear-best-in-slot">Icy Veins (Arms)</a>, <a href="https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide">Skycoach (BiS)</a>, <a href="https://fullboosts.com/blog/wow-forever/articles/wow-forever-hyjal-summit-loot-table-tier-1-tokens">FullBoosts (drops)</a>.</p></div></details></footer>
+<footer class="w" style="padding-block:18px 34px;border-top:1px solid var(--line);font-size:15px"><details><summary>Fontes e limites</summary><div class="dim" style="max-width:84ch;padding:6px 0 10px"><p>As raids abriram em 9 de dezembro de 2026, e as rotações publicadas ainda são preliminares. Os horários do plano são calculados pelos cooldowns e pela duração da luta. Nos bosses que você já matou, as fases vêm do seu log. Os usos de Intercept e Hamstring são sugestões minhas a partir do kit da classe.</p><p style="margin-top:10px">Fontes: <a href="https://timesaver.gg/guides/wow-forever/warrior/fury/rotation">Timesaver</a>, <a href="https://classicwowforever.com/raid-guides/warrior/fury/">Classic WoW Forever</a>, <a href="https://www.wowhead.com/forever/guide/classes/warrior/arms/rotation-cooldowns-pve-dps">Wowhead</a>, <a href="https://mobalytics.gg/wow-forever/classes/fury-warrior-guide">Mobalytics</a>, <a href="https://wofwforever.com/en/guides/wow-forever-warrior-dps-rotation/">WofWForever</a>, <a href="https://mmonster.co/wow-forever/guides/raids/hyjal-summit">MMOnster</a>, <a href="https://mmonerds.com/guides/hyjal-summit-raid-guide-wow-forever/">MMONerds</a>, <a href="https://skycoach.gg/blog/wow-forever/articles/hyjal-summit-raid-guide">Skycoach</a>, <a href="https://outputlag.com/guides/wow-forever-barrow-deeps-raid-guide/">OutputLag</a>, <a href="https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-onyxia-raid-guide/">LepreStore</a>, <a href="https://rankedboost.com/world-of-warcraft/forever/raids/hyjal-summit/">RankedBoost</a>, <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market (Barrow Deeps)</a>, <a href="https://classicwowforever.com/boss-guides/kathris-the-haunted/">Classic WoW Forever (guias de boss)</a>, <a href="https://maxdps.com/forever/warrior/abilities">MaxDPS</a>, <a href="https://mobalytics.gg/wow-forever/raids/gharalis-the-abyssal-boss-guide">Mobalytics (Gharalis)</a>, <a href="https://mobalytics.gg/wow-forever/raids/council-of-thorns-boss-guide">Mobalytics (Council)</a>, <a href="https://conquestcapped.com/guides/wow-forever/council-of-thorns/">ConquestCapped (Council)</a>, <a href="https://classicwowforever.com/boss-guides/nythus-the-dreambound/">Classic WoW Forever (Nythus)</a>, <a href="https://umbralmarket.com/forever/guides/hyjal-summit/the-wild-king">Umbral Market (The Wild King)</a>, <a href="https://forever.warcraftlogs.com/zone/rankings/3002?class=Warrior&spec=Fury">ranking de Fury no Warcraft Logs</a>, <a href="https://www.method.gg/wow-forever/raids/hyjal-summit/gharalis-the-abyssal">Method (Gharalis)</a>. <a href="https://rankedboost.com/world-of-warcraft/forever/buffs/raid-buffs/">RankedBoost (buffs)</a>, <a href="https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-raid-buffs/">LepreStore (buffs)</a>, <a href="https://warcraft.wiki.gg/wiki/CoR">Warcraft Wiki</a>, <a href="https://willocompanion.com/articles/arcanum-of-rapidity-wow-forever">Willo Companion</a>, <a href="https://rankedboost.com/world-of-warcraft/forever/enchants/arcanum-of-rapidity/">RankedBoost (Arcanum)</a>, <a href="https://kovarel.com/wow-forever/guides/enchants">Kovarel</a>, <a href="https://wowforeverbuilds.com/professions/enchanting/recipes">WoW Forever Builds</a>, <a href="https://tech.yahoo.com/gaming/articles/best-raid-consumables-wow-forever-200207541.html">Yahoo Tech</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-fury-warrior-bis/">ConquestCapped (BiS)</a>, <a href="https://outof.games/realms/forever/item/12640-lionheart-helm/">Out of Games</a>, <a href="https://www.wowhead.com/forever/item=278227/dreadmire-hatchet">Wowhead (Dreadmire)</a>, <a href="https://timesaver.gg/tools/wow-forever/bis/warrior/fury">Timesaver (BiS)</a>, <a href="https://sixtysim.com/guides/warrior/fury/gear/">SixtySim (Fury)</a>, <a href="https://sixtysim.com/guides/warrior/arms/gear/">SixtySim (Arms)</a>, <a href="https://www.wowhead.com/forever/items">Wowhead (itens, ícones e chances de drop)</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-arms-warrior-bis/">ConquestCapped (Arms)</a>, <a href="https://www.icy-veins.com/wow-forever/arms-warrior-melee-dps-pve-gear-best-in-slot">Icy Veins (Arms)</a>, <a href="https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide">Skycoach (BiS)</a>, <a href="https://fullboosts.com/blog/wow-forever/articles/wow-forever-hyjal-summit-loot-table-tier-1-tokens">FullBoosts (drops)</a>.</p></div></details></footer>
 
 <script>
 {
@@ -338,45 +343,128 @@ const ASK=[['Windfury','Xamãs: Moltin e Jyndø','Windfury e Flametongue não ac
 ['Curse of Recklessness','Warlocks: Lörd Abomy e Odahz','Também reduz a armadura, mas aumenta o ataque do boss, então os tanks precisam topar. Só esteve em 3 das 10 kills. O Järgen já cobre Curse of the Elements.','Um de vocês pode manter Curse of Recklessness no boss, se os tanks toparem? O Järgen segue com Elements.'],
 ['Leader of the Pack','Druida em forma de fera, provavelmente Elaris','Dá 3% de crítico para a raid. Você teve o buff em 4 das 10 kills. Se ele precisar curar, a cura vem primeiro.','Quando não precisar curar, dá para ficar em forma de fera perto da raid? O Leader of the Pack dá 3% de crítico para todo o melee.']];
 const KIT=[['Pummel','Interrompe e trava a escola por 4 s. Cooldown de 10 s'],['Berserker Rage','Remove fear e dá 10 s de imunidade. Cooldown de 30 s, em Berserker Stance'],['Death Wish e Recklessness','Imunidade a fear por 30 s e 15 s. Você toma mais dano'],['Intercept','Volta ao boss de até 25 m, com stun. Cooldown de 30 s'],['Intimidating Shout','Fear de 8 s em até 5 inimigos. Cooldown de 3 min'],['Hamstring','Deixa o alvo lento'],['Shield Wall','Emergência, com escudo e Defensive Stance. Cooldown de 15 min']];
+// itens: nome:[id no Wowhead, icone, qualidade, item level, desenho reserva]
+const IT={'Deathbringer':[17068,'inv_axe_09',4,70,'w'],
+'Rumination':[278218,'inv_sword_1h_raidhyjalc60_d_01',4,70,'w'],
+'Lionheart Helm':[12640,'inv_helmet_36',4,61,'h'],
+'Locket of Forbidden Love':[279498,'inv_jewelry_necklace_05',4,75,'n'],
+'Drake Root Pauldrons':[278394,'inv_shoulder_15',4,72,'s'],
+'Eskhandar’s Pelt':[18204,'inv_misc_cape_07',4,65,'k'],
+'Cloak of the Unerring':[278412,'inv_cape_plate_raidwarriorhyjalc60_d_01',4,70,'k'],
+'Breastplate of Glory':[280902,'inv_chest_plate_raidwarriorhyjalc60_d_01',4,72,'c'],
+'Bearclaw Bracers':[278322,'inv_bracer_plate_raidwarriorhyjalc60_d_01',4,68,'b'],
+'Grips of Fading Life':[278239,'inv_gauntlets_28',4,65,'g'],
+'Moonsplitter Cord':[278308,'inv_belt_leather_raidroguehyjalc60_d_01',4,65,'e'],
+'Mortal King Legguards':[278486,'inv_pants_plate_05',4,72,'l'],
+'Greaves of Glory':[280900,'inv_boot_plate_raidwarriorhyjalc60_d_01',4,70,'f'],
+'Ring of Last Light':[278311,'inv_jewelry_ring_34',4,65,'r'],
+'Band of Fallen Ambition':[280212,'inv_jewelry_ring_ahnqiraj_05',4,72,'r'],
+'Heart of Wyrmthalak':[22321,'inv_misc_gem_bloodstone_01',3,61,'t'],
+'Gnomish Battle Chicken':[10725,'spell_magic_polymorphchicken',1,46,'t'],
+'Dragonslayer’s Javelin':[228165,'inv_spear_07',4,70,'a'],
+'Ironfoe':[11684,'spell_frost_frostbrand',4,60,'w'],
+'Persuader':[22384,'inv_hammer_08',4,63,'w'],
+'Beads of Ogre Might':[22150,'inv_jewelry_amulet_05',3,63,'n'],
+'Darkspear Pauldrons':[272105,'inv_shoulder_06',4,65,'s'],
+'Howler’s Furs':[272414,'inv_misc_cape_10',3,65,'k'],
+'Timbermaw Tunic':[252484,'inv_chest_fur',4,61,'c'],
+'Forest Stalker’s Bracers':[19587,'inv_bracer_12',4,65,'b'],
+'Raider Gauntlets':[272095,'inv_gauntlets_29',4,65,'g'],
+'Valiant’s Waistguard':[272403,'inv_belt_33',4,60,'e'],
+'Outrider’s Chain Leggings':[22673,'inv_pants_03',4,65,'l'],
+'Furbolg Berserker’s Boots':[287033,'inv_boots_chain_08',3,58,'f'],
+'Engraved Band':[260219,'inv_jewelcrafting_70_lvlupring_purple',3,62,'r'],
+'Don Julio’s Band':[19325,'inv_jewelry_ring_35',4,60,'r'],
+'Satyr’s Bow':[18323,'inv_weapon_bow_03',3,58,'a'],
+'Temerabor, Greatsword of Reckoning':[278478,'inv_sword_2h_raidhyjalc60_d_01',4,70,'w'],
+'Wyr’raendor, the Rotcleaver':[278217,'inv_axe_2h_raidhyjalc60_d_01',4,70,'w'],
+'Destiny':[647,'inv_sword_19',4,57,'w'],
+'Arcanite Reaper':[12784,'inv_axe_09',3,63,'w'],
+'Thaloruun, Crown of the Wild King':[278488,'inv_helm_armor_wildkingc60_d_01',4,75,'h'],
+'Darkspear Epaulets':[272106,'inv_shoulder_12',4,65,'s'],
+'Vest of the Lightless Sky':[278509,'inv_chest_leather_02',4,65,'c'],
+'Nightwarden Bindings':[278977,'inv_bracer_leather_raiddruidhyjalc60_d_01',4,72,'b'],
+'Outrider’s Plate Legguards':[22651,'inv_pants_plate_20',4,65,'l'],
+'Direclaw Greaves':[278459,'inv_boots_plate_06',4,70,'f'],
+'Battleboots of Heroism':[226857,'inv_boots_plate_03',4,60,'f'],
+'Hand of Justice':[11815,'inv_jewelry_talisman_01',3,58,'t'],
+'Crystalstring Hornbow':[278666,'inv_bow_1h_raidbarrowc60_d_01',4,70,'a'],
+'Dal’Rend’s Sacred Charge':[12940,'inv_sword_43',3,63,'w'],
+'Dal’Rend’s Tribal Guardian':[12939,'inv_sword_40',3,63,'w'],
+'Fury Visor':[20521,'inv_helmet_01',3,52,'h'],
+'Mark of Fordring':[15411,'inv_jewelry_talisman_07',3,63,'n'],
+'Razorsteel Shoulders':[20517,'inv_shoulder_16',3,52,'s'],
+'Cape of the Black Baron':[13340,'inv_misc_cape_20',3,63,'k'],
+'Battleborn Armbraces':[12936,'inv_bracer_17',3,63,'b'],
+'Devilsaur Gauntlets':[15063,'inv_gauntlets_26',3,58,'g'],
+'Frost Giant Belt':[279517,'inv_belt_14',4,65,'e'],
+'Devilsaur Leggings':[15062,'inv_pants_wolf',3,60,'l'],
+'Ribsteel Footguards':[13259,'inv_boots_plate_08',3,61,'f'],
+'Cutthroat’s Signet':[272408,'inv_jewelry_ring_01',3,65,'r'],
+'Blackhand’s Breadth':[13965,'inv_misc_armorkit_09',3,63,'t'],
+'Rune of the Guard Captain':[19120,'inv_misc_rune_07',2,51,'t'],
+'Flightblade Throwing Axe':[13173,'inv_throwingaxe_06',3,60,'a'],
+'Dark Warder’s Pauldrons':[22241,'inv_shoulder_07',3,57,'s'],
+'Truestrike Shoulders':[12927,'inv_shoulder_10',3,61,'s'],
+'Dreadmire Hatchet':[278227,'inv_axe_1h_raidhyjalc60_d_01',4,70,'w'],
+'Ironwood Blade':[279259,'inv_sword_07',4,65,'w'],
+'Mighty Rage Potion':[13442,'inv_potion_41',1,0,'p'],
+'Juju Power':[12451,'inv_misc_monsterscales_11',1,0,'o'],
+'Juju Might':[12460,'inv_misc_monsterscales_07',1,0,'o'],
+'Arcanum of Rapidity':[18329,'inv_misc_gem_02',2,0,'t'],
+'Libram of Rapidity':[18332,'inv_misc_book_02',2,0,'q'],
+'Elemental Sharpening Stone':[18262,'inv_stone_02',2,0,'o'],
+'Receita: colar, Força':[249496,'inv_misc_note_01',2,0,'q'],
+'Receita: capa, Agilidade':[274399,'inv_enchant_formulasuperior_01',3,0,'q'],
+'Receita: braçadeira, Força':[16246,'inv_misc_note_01',2,0,'q'],
+'Flask of the Titans':[13510,'inv_potion_62',1,0,'p'],
+'Elixir of the Mongoose':[13452,'inv_potion_32',1,0,'p'],
+'Smoked Desert Dumplings':[20452,'inv_misc_food_64',1,0,'d'],
+'Major Healing Potion':[13446,'inv_potion_54',1,0,'p']};
+// 1 no site publico: carrega as fotos do Wowhead. A pagina no Claude bloqueia imagens de fora e usa o desenho reserva
+const PHOTO=1;
+const GL={w:'M20 4h-4l-9 9 4 4 9-9zM5 12l7 7M8 16l-4 4',h:'M5 20v-9a7 7 0 0 1 14 0v9h-5v-6h-4v6z',n:'M5 4c0 7 3 10 7 10s7-3 7-10M12 14l3 3-3 4-3-4z',s:'M3 18C3 10 7 6 12 6s9 4 9 12c-3-3-6-3-9-3s-6 0-9 3zM12 6v9',k:'M8 4h8l3 16c-3-1-4-1-7 0-3-1-4-1-7 0z',c:'M7 4l3 2h4l3-2 4 4-3 3v9H6v-9L3 8z',b:'M6 5h12l-2 14H8zM7 10h10M8 15h8',g:'M8 21v-5l-4-5 2-1 2 2V5h3v5-6h3v6-4h3v9l-2 3v3z',e:'M3 9h6v6H3zM15 9h6v6h-6zM9 7h6v10H9z',l:'M7 3h10l1 18h-4l-2-11-2 11H6z',f:'M8 3h7v10l5 4v4H8zM8 17h7',r:'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9 9L7 6l2-3h6l2 3-2 3',t:'M12 3l7 6-7 12L5 9zM5 9h14',a:'M6 3c9 1 14 6 15 15M6 3l15 15M4 20L16 8',p:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9',o:'M4 16l5-9h8l4 8-6 5H8z',q:'M6 4h12v16H6zM9 9h6M9 13h6',d:'M4 12h16c0 5-3 8-8 8s-8-3-8-8zM9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4'};
+const pic=n=>{const i=IT[n];return`<span class="pc q${i[2]}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${GL[i[4]]}"/></svg>${PHOTO?`<img src="https://wow.zamimg.com/images/wow/icons/large/${i[1]}.jpg" alt="" width="56" height="56" loading="lazy" onerror="this.remove()">`:''}</span>`};
+const wh=(n,s='',c='')=>`<a class="wi ${c}" href="https://www.wowhead.com/forever/item=${IT[n][0]}" target="_blank" rel="noopener">${pic(n)}<span><b>${n}</b>${s?`<small>${s}</small>`:''}</span></a>`;
 // BiS: [slot, usa hoje, [item de raid, origem, 1 se cai de boss que ele ja mata], [antes da raid, origem]]
 const HAS=new Set(['Ring of Last Light','Timbermaw Tunic']);
-const LH=['Lionheart Helm','Blacksmithing ou leilão, perto de 380g em materiais'],LK=['Locket of Forbidden Love','Ravus e Darlissa, Barrow Deeps'],OG=['Beads of Ogre Might','Quest Falrin’s Vendetta, Dire Maul'],HF=['Howler’s Furs','Pix Xizzix, 75 Tarnished Undermine Real'],DR=['Drake Root Pauldrons','Nythus, Hyjal Summit'],TT=['Timbermaw Tunic','Leatherworking'],FB=['Forest Stalker’s Bracers','Vendedor; a fonte não diz qual'],GF=['Grips of Fading Life','Ancient of Decay, 7%',1],RG=['Raider Gauntlets','Darkspear Raiders, Exalted'],MC=['Moonsplitter Cord','Anara Chillwind, 6%',1],VW2=['Valiant’s Waistguard','Pix Xizzix, 100 Tarnished Undermine Real'],MK=['Mortal King Legguards','The Wild King, 9%'],BF=['Band of Fallen Ambition','The Wild King; a simulação diz Barrow Deeps'],RL=['Ring of Last Light','Anara Chillwind, 12%',1],EB=['Engraved Band','Quest Blackmaw Reclamation, Blackmaw Hold'],DJ=['Don Julio’s Band','Alterac Valley, Exalted'],HW=['Heart of Wyrmthalak','Overlord Wyrmthalak, Lower Blackrock Spire'],GC=['Gnomish Battle Chicken','Engineering; confira se exige a profissão'],SB=['Satyr’s Bow','Zevrim Thornhoof, Dire Maul, 18%'];
+const LH=['Lionheart Helm','Blacksmithing ou leilão, perto de 380g em materiais'],LK=['Locket of Forbidden Love','Ravus e Darlissa, Barrow Deeps, 3%'],OG=['Beads of Ogre Might','Quest Falrin’s Vendetta, Dire Maul'],HF=['Howler’s Furs','Pix Xizzix, 75 Tarnished Undermine Real'],DR=['Drake Root Pauldrons','Nythus, Hyjal Summit'],TT=['Timbermaw Tunic','Leatherworking'],FB=['Forest Stalker’s Bracers','Kelm Hargunth, Warsong Outriders Exalted'],GF=['Grips of Fading Life','Ancient of Decay, 6%',1],RG=['Raider Gauntlets','Creeg Bothunk, Darkspear Raiders Exalted'],MC=['Moonsplitter Cord','Anara Chillwind, 6%',1],VW2=['Valiant’s Waistguard','Pix Xizzix, 100 Tarnished Undermine Real'],MK=['Mortal King Legguards','The Wild King, 11%'],BF=['Band of Fallen Ambition','The Wild King, 4%'],RL=['Ring of Last Light','Anara Chillwind, 12%',1],EB=['Engraved Band','Quest Blackmaw Reclamation, Blackmaw Hold'],DJ=['Don Julio’s Band','Alterac Valley, Frostwolf Clan Exalted'],HW=['Heart of Wyrmthalak','Overlord Wyrmthalak, Lower Blackrock Spire, 15%'],GC=['Gnomish Battle Chicken','Só com Engineering 230. Sem ela, Hand of Justice'],SB=['Satyr’s Bow','Zevrim Thornhoof, Dire Maul, 18%'];
 const BIS={
 fury:{n:'BiS de Fury com duas armas',s:'Na simulação, o set de raid faz 1.256 de DPS e o de antes da raid, 1.050.',l:[
-['Arma principal','Dal’Rend’s Sacred Charge',['Deathbringer','Onyxia'],['Ironfoe','Emperor Dagran Thaurissan, Blackrock Depths']],
+['Arma principal','Dal’Rend’s Sacred Charge',['Deathbringer','Onyxia, 5%'],['Ironfoe','Emperor Dagran Thaurissan, Blackrock Depths, só 1%']],
 ['Arma secundária','Dal’Rend’s Tribal Guardian',['Rumination','Time-Lost Battalion, 12%',1],['Persuader','Blacksmithing ou leilão']],
 ['Elmo','Fury Visor',LH,LH],
 ['Colar','Mark of Fordring',LK,OG],
-['Ombro','Razorsteel Shoulders',DR,['Darkspear Pauldrons','Darkspear Raiders, Exalted']],
-['Capa','Cape of the Black Baron',['Eskhandar’s Pelt','Chillhowl, Barrow Deeps. A Cloak of the Unerring, do Stillwind, empata'],HF],
+['Ombro','Razorsteel Shoulders',DR,['Darkspear Pauldrons','Creeg Bothunk, Darkspear Raiders Exalted']],
+['Capa','Cape of the Black Baron',['Eskhandar’s Pelt','Chillhowl, Barrow Deeps',0,'Cloak of the Unerring','Tracker Stillwind, 14%. Rende o mesmo'],HF],
 ['Peito','Timbermaw Tunic',['Breastplate of Glory','Token do The Wild King'],TT],
-['Braçadeira','Battleborn Armbraces',['Bearclaw Bracers','Elder Minderel',1],FB],
+['Braçadeira','Battleborn Armbraces',['Bearclaw Bracers','Elder Minderel, 9%',1],FB],
 ['Luva','Devilsaur Gauntlets',GF,RG],
 ['Cinto','Frost Giant Belt',MC,VW2],
-['Calça','Devilsaur Leggings',MK,['Outrider’s Chain Leggings','Kelm Hargunth']],
+['Calça','Devilsaur Leggings',MK,['Outrider’s Chain Leggings','Kelm Hargunth, Warsong Outriders Exalted']],
 ['Bota','Ribsteel Footguards',['Greaves of Glory','Token do Tracker Stillwind, 54%, e uma quest',1],['Furbolg Berserker’s Boots','Drop de mundo ou leilão']],
 ['Anel 1','Ring of Last Light',RL,EB],
 ['Anel 2','Cutthroat’s Signet',BF,DJ],
 ['Trinket 1','Blackhand’s Breadth',HW,HW],
 ['Trinket 2','Rune of the Guard Captain',GC,GC],
-['À distância','Flightblade Throwing Axe',['Dragonslayer’s Javelin','Onyxia'],SB]]},
+['À distância','Flightblade Throwing Axe',['Dragonslayer’s Javelin','Onyxia, 10%'],SB]]},
 arms:{n:'BiS de Arms com arma de duas mãos',s:'Na simulação, o set de raid faz 1.262 de DPS e o de antes da raid, 1.083. O de raid conta com a espada de PvP rank 14, 22 de DPS acima da Temerabor.',l:[
-['Arma de duas mãos','',['Temerabor, Greatsword of Reckoning','The Wild King, 19%. A Wyr’raendor, do Ancient of Decay (11%), fica só 9 de DPS atrás'],['Destiny','Drop de mundo ou leilão. Mais barata: Arcanite Reaper, de Blacksmithing']],
+['Arma de duas mãos','',['Temerabor, Greatsword of Reckoning','The Wild King, 18%',0,'Wyr’raendor, the Rotcleaver','Ancient of Decay, 11%. Fica só 9 de DPS atrás'],['Destiny','Drop de mundo ou leilão',0,'Arcanite Reaper','Mais barata, de Blacksmithing']],
 ['Elmo','Fury Visor',['Thaloruun, Crown of the Wild King','The Wild King, 3%'],LH],
 ['Colar','Mark of Fordring',LK,OG],
-['Ombro','Razorsteel Shoulders',DR,['Darkspear Epaulets','Darkspear Raiders, Exalted']],
+['Ombro','Razorsteel Shoulders',DR,['Darkspear Epaulets','Darkspear Raiders Exalted']],
 ['Capa','Cape of the Black Baron',['Cloak of the Unerring','Tracker Stillwind, 14%',1],HF],
 ['Peito','Timbermaw Tunic',['Vest of the Lightless Sky','Bandalar, 13%',1],TT],
 ['Braçadeira','Battleborn Armbraces',['Nightwarden Bindings','Sonya Darkhallow, Barrow Deeps'],FB],
 ['Luva','Devilsaur Gauntlets',GF,RG],
 ['Cinto','Frost Giant Belt',MC,VW2],
-['Calça','Devilsaur Leggings',MK,['Outrider’s Plate Legguards','Kelm Hargunth']],
-['Bota','Ribsteel Footguards',['Direclaw Greaves','Council of Thorns. As Greaves of Glory, token do Stillwind, empatam'],['Battleboots of Heroism','Quests do Dungeon Set 2']],
+['Calça','Devilsaur Leggings',MK,['Outrider’s Plate Legguards','Kelm Hargunth, Warsong Outriders Exalted']],
+['Bota','Ribsteel Footguards',['Direclaw Greaves','Council of Thorns, 6%',0,'Greaves of Glory','Token do Tracker Stillwind, 54%. Rende o mesmo'],['Battleboots of Heroism','Quests do Dungeon Set 2']],
 ['Anel 1','Ring of Last Light',RL,EB],
 ['Anel 2','Cutthroat’s Signet',BF,DJ],
 ['Trinket 1','Blackhand’s Breadth',HW,HW],
-['Trinket 2','Rune of the Guard Captain',['Hand of Justice','Emperor Dagran Thaurissan, Blackrock Depths'],GC],
-['À distância','Flightblade Throwing Axe',['Crystalstring Hornbow','Chillhowl, Barrow Deeps'],SB]]}};
+['Trinket 2','Rune of the Guard Captain',['Hand of Justice','Emperor Dagran Thaurissan, Blackrock Depths, 17%'],GC],
+['À distância','Flightblade Throwing Axe',['Crystalstring Hornbow','Chillhowl, Barrow Deeps, 12%'],SB]]}};
 const has=k=>st.chk[k]??(k.startsWith('bis_')&&HAS.has(k.slice(4)));
 // [id, nome, por que, como conseguir, custo em texto, ouro para a soma]
 const UPS=[
@@ -389,6 +477,7 @@ const UPS=[
 ['weap','Arma principal','A sua é item level 63; a dos três tops é 70.','Dreadmire Hatchet: Old Gloomlurker, 12% a 14% de chance. Sem sorte, a Ironwood Blade (item level 65, 1% de hit) é feita por blacksmith e vende no leilão.','grátis no boss; Ironwood perto de 230g em materiais',0],
 ['head','Elmo','Lionheart Helm: 18 de força, 2% de hit e 2% de crítico. É o maior salto e o mais caro.','Armorsmith com a receita, ou leilão. Materiais: 80 Thorium Bar, 12 Arcanite Bar, 40 Wicked Claw, 10 Blue Sapphire e 4 Azerothian Diamond.','cerca de 380g em materiais',380],
 ['wf','Windfury no seu grupo','Falhou em pelo menos 6 das 10 kills. A aba Grupo mostra quando.','Mande a mensagem da aba Grupo para os xamãs.','grátis',0]];
+const UI={pot:['Mighty Rage Potion','Juju Power'],ench:['Arcanum of Rapidity','Libram of Rapidity'],ench2:['Receita: colar, Força','Receita: capa, Agilidade'],wrist:['Receita: braçadeira, Força'],stone:['Elemental Sharpening Stone'],shd:['Dark Warder’s Pauldrons','Truestrike Shoulders'],weap:['Dreadmire Hatchet','Ironwood Blade'],head:['Lionheart Helm']},CI={flask:'Flask of the Titans',mongoose:'Elixir of the Mongoose',jujup:'Juju Power',jujum:'Juju Might',food:'Smoked Desert Dumplings',stone:'Elemental Sharpening Stone',rage:'Mighty Rage Potion',heal:'Major Healing Potion'};
 const CG=[['Consumíveis',['flask','mongoose','jujup','jujum','food','stone','rage','heal']],['No personagem e no grupo',['hit','zerk','wf','log']],['Só para a Onyxia',['amulet','fire']]];
 // paisagens originais, uma por raid
 const SC={
@@ -420,9 +509,9 @@ const bars=(xs,d,t,c,k)=>xs.map(x=>`<div class="b ${k}" style="left:${x/t*100}%;
 $('nav').innerHTML=VW.map(([i,n,d])=>`<a href="#${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</a>`).join('');
 $('kit').innerHTML=KIT.map(([a,b])=>`<div><b>${a}</b><span class="dim">${b}</span></div>`).join('');
 $('cmp').innerHTML=[['Golpes brancos',196,237],['Heroic Strike',73,143],['Execute',111,126],['Bloodthirst',94,94],['Whirlwind',71,119],['Windfury Totem',34,93],['Overpower, Rend e Spearing Strike',3,78],['Sangramento, procs e dinamite',36,99]].map(([n,a,b])=>`<div class="cmp"><strong>${n}</strong><i style="width:${a/2.37}%"></i><em>${a}</em><i class="a" style="width:${b/2.37}%"></i><em>${b}</em></div>`).join('');
-const ck=(id,k,n,d)=>`<label class="ck" for="${id}"><input type="checkbox" id="${id}" data-c="${k}"><span><b>${n}</b>${d?`<span>${d}</span>`:''}</span></label>`;
-$('ups').innerHTML=UPS.map(([i,n,d,h,c])=>`<div class="ui"><input type="checkbox" id="u-${i}" data-c="up_${i}"><label for="u-${i}"><b>${n}</b><span>${d}</span></label><div>${h}<em>${c[0].toUpperCase()+c.slice(1)}</em></div></div>`).join('');
-$('items').innerHTML=CG.map(([h,ids])=>`<section><h3>${h}</h3>${ids.map(i=>{const c=C.find(c=>c[0]==i);return ck('c-'+i,i,c[1],h[0]=='S'?'':c[2])}).join('')}</section>`).join('');
+const ck=(id,k,n,d,x='')=>`<label class="ck" for="${id}"><input type="checkbox" id="${id}" data-c="${k}"><span><b>${n}</b>${d?`<span>${d}</span>`:''}</span>${x}</label>`;
+$('ups').innerHTML=UPS.map(([i,n,d,h,c])=>`<div class="ui"><input type="checkbox" id="u-${i}" data-c="up_${i}"><label for="u-${i}"><b>${n}</b><span>${d}</span></label><div>${UI[i]?`<div class="chs">${UI[i].map(x=>wh(x,'','mini')).join('')}</div>`:''}${h}<em>${c[0].toUpperCase()+c.slice(1)}</em></div></div>`).join('');
+$('items').innerHTML=CG.map(([h,ids])=>`<section><h3>${h}</h3>${ids.map(i=>{const c=C.find(c=>c[0]==i);return ck('c-'+i,i,c[1],h[0]=='S'?'':c[2],CI[i]?`<a class="wi ic" href="https://www.wowhead.com/forever/item=${IT[CI[i]][0]}" target="_blank" rel="noopener" aria-label="${CI[i]} no Wowhead">${pic(CI[i])}</a>`:'')}).join('')}</section>`).join('');
 $('lrs').innerHTML=LOG.map(([id,q,d,dw,rk,pt,n])=>{const b=B.find(x=>x.id==id),t=LT[id][0],e=LT[id][1],o=EV[id],df=o==null?'':`<sup class="${q<o?'dn':''}">${q<o?'−':'+'}${Math.abs(q-o)}</sup>`;
 return`<div class="lr"><div><span class="num">${q}</span>${df}</div><div><strong>${b.name}</strong><small>${f(t)}, ${d} de DPS</small></div><div class="tr" role="img" aria-label="Death Wish em ${dw.map(f).join(' e ')}${rk.length?'; Recklessness em '+rk.map(f):''}${pt.length?'; poção em '+pt.map(f).join(' e '):'; sem poção'}"><div class="z" style="${e?`left:${e/t*100}%;right:0`:'left:52.4%;width:31.3%'}"></div>${bars(dw,30,t,'var(--red)','dw')}${bars(rk,15,t,'var(--bone)','rk')}${bars(pt,30,t,'var(--pot)','pot')}</div><p>${n}</p></div>`}).join('');
 
@@ -450,12 +539,13 @@ function draw(){
  bis();count();tick();
 }
 function bis(){
- const b=BIS[st.spec],it=([n,o,m],c,i)=>`<div><span class="bl">${c?'Antes da raid':'Raid'}</span><label for="b${c}-${i}"><input type="checkbox" id="b${c}-${i}" data-c="bis_${n}" ${has('bis_'+n)?'checked':''}><span><b>${n}</b><small class="${m?'fm':''}">${o}</small></span></label></div>`;
- $('bn').textContent=b.n;$('bs').textContent=b.s;
- $('bl').innerHTML='<div class="bi bt"><div>Slot</div><div>Raid</div><div>Antes da raid</div></div>'+b.l.map(([s,h,a,c],i)=>`<div class="bi"><div><b>${s}</b>${h?`<small>No log: ${h}</small>`:''}</div>${it(a,0,i)}${a==c?'<div class="dim"><span class="bl">Antes da raid</span>O mesmo</div>':it(c,1,i)}</div>`).join('');
+ const b=BIS[st.spec],one=(n,o,m,id)=>`<div class="ln">${wh(n,o+(IT[n][3]?`. <span class="nb">Item level ${IT[n][3]}</span>`:''),m?'fm':'')}<input type="checkbox" id="${id}" aria-label="Já tenho ${n}" data-c="bis_${n}" ${has('bis_'+n)?'checked':''}></div>`,
+ it=([n,o,m,n2,o2],c,i)=>`<div><span class="bl">${c?'Antes da raid':'Raid'}</span>${one(n,o,m,`b${c}-${i}`)}${n2?one(n2,o2,/Stillwind|Decay/.test(o2),`d${c}-${i}`):''}</div>`;
+ $('bn').textContent=b.n;$('bs').textContent=b.s;$('bw').hidden=!!PHOTO;
+ $('bl').innerHTML='<div class="bi bt"><div>Slot e peça do seu log</div><div>Raid</div><div>Antes da raid</div></div>'+b.l.map(([s,h,a,c],i)=>`<div class="bi"><div><h3>${s}</h3>${h?`<span class="bl">No seu log</span>${wh(h,'Item level '+IT[h][3],'mini')}`:''}</div>${it(a,0,i)}${a==c?'<div class="dim same"><span class="bl">Antes da raid</span>O mesmo</div>':it(c,1,i)}</div>`).join('');
 }
-function bisn(){const l=BIS[st.spec].l,g=l.filter(x=>x[2][2]&&!has('bis_'+x[2][0]));$('bc').textContent=l.filter(x=>has('bis_'+x[2][0])).length+' de '+l.length;
- $('bf').innerHTML=g.length?'<strong>Caem de bosses que você já mata:</strong> '+g.map(x=>x[2][0]+' ('+x[2][1].split(',')[0].replace('Token do ','')+')').join(', ')+'.':'Você já tem tudo o que cai dos bosses que mata.'}
+function bisn(){const l=BIS[st.spec].l,all=l.flatMap(x=>[[x[2][0],x[2][1],x[2][2]],...(x[2][3]?[[x[2][3],x[2][4],1]]:[])]),g=all.filter(x=>x[2]&&!has('bis_'+x[0]));$('bc').textContent=l.filter(x=>has('bis_'+x[2][0])||x[2][3]&&has('bis_'+x[2][3])).length+' de '+l.length;
+ $('bf').innerHTML=g.length?g.map(x=>wh(x[0],x[1].split(/\.|, e uma/)[0])).join(''):'<p>Você já tem tudo o que cai dos bosses que mata.</p>'}
 function count(){bisn();const lf=UPS.filter(u=>!st.chk['up_'+u[0]]);$('upg').textContent='~'+lf.reduce((a,u)=>a+u[5],0)+'g';$('upn').textContent=(UPS.length-lf.length)+' de '+UPS.length;const n=C.filter(c=>st.chk[c[0]]).length;$('cn').textContent=`${n} de ${C.length}`;$('pbar').style.width=n/C.length*100+'%'}
 let tm;
 function tick(){
@@ -483,5 +573,7 @@ const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}load(d
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
+<script>window.whTooltips={colorLinks:false,iconizeLinks:false,renameLinks:false}</script>
+<script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
 </body>
 </html>
