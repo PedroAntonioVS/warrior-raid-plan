@@ -33,3 +33,13 @@ Tudo está em `index.html`, sem build. As fotos e os detalhes dos itens vêm do 
 Para ver no computador, abra o `index.html` no navegador. Ajustes e checklist ficam salvos só no navegador de quem usa.
 
 As fontes estão no rodapé da página. Projeto de fã, sem vínculo com a Blizzard Entertainment.
+
+## Como os logs são lidos
+
+Os números da aba Rotação vêm do Warcraft Logs, evento por evento, e não de contagem de golpes.
+
+- **Rage:** curva real da luta (`type=resources&spell=101`). O valor usado é o do instante antes de cada golpe.
+- **Cooldowns:** usos divididos pelo máximo possível, só na parte antes do Execute.
+- **Sweeping Strikes:** início e fim reais do buff. Cada dano extra é ligado ao golpe que gastou a carga. Golpe branco e Windfury também gastam.
+- **Páginas:** a tela de eventos mostra 300 linhas por vez, então é preciso seguir as próximas páginas.
+- **Comparação:** topo, parse mediano e a própria luta, no mesmo boss. Duração, gear e Windfury mudam o resultado, então os números indicam hábito, não DPS ganho.
