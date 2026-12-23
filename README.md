@@ -1,0 +1,28 @@
+# Plano de raid do Warrior
+
+Página de apoio para raid de Warrior Fury e Arms no World of Warcraft: Forever.
+
+**Site:** https://pedroantoniovs.github.io/warrior-raid-plan/
+
+## O que tem
+
+- **Bosses:** hora de cada cooldown, skills com a resposta do warrior e cronômetro ao vivo para 22 bosses.
+- **Logs:** parse e cooldowns de cada kill, a partir do Warcraft Logs.
+- **Melhorias:** comparação com um Fury do top 30 e lista do que trocar.
+- **Rotação** e **Checklist** pré-raid.
+
+## Como mexer
+
+Tudo está em `index.html`, sem build nem dependências. Os dados ficam no começo do script:
+
+| Constante | Conteúdo |
+| --- | --- |
+| `B` | Bosses, com o que fazer, o que evitar e o momento dos cooldowns |
+| `SK` | Skills de cada boss e a resposta do warrior |
+| `LT` | Duração da kill e início do Execute, em segundos |
+| `LOG` | Parse, DPS e horários dos cooldowns do último log |
+| `EV` | Parse da kill anterior |
+
+Para ver no computador, abra o `index.html` no navegador. Ajustes e checklist ficam salvos só no navegador de quem usa.
+
+As fontes estão no rodapé da página. Projeto de fã, sem vínculo com a Blizzard Entertainment.
