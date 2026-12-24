@@ -174,9 +174,12 @@ def baixar(pedido, saida, status):
                 status["avisos"].append(f"Parei no {len(feitos)}º do topo de {l['name']} para não estourar o limite da hora.")
                 break
             try:
-                rp = api.report(x["report"]["code"], f"fights(fightIDs: $f) {{ {FIGHTS} }} masterData {{ actors(type: \"Player\") {{ id name type }} }}", f=[x["report"]["fightID"]])
+                rp = api.report(x["report"]["code"], f"fights(fightIDs: $f) {{ {FIGHTS} }} masterData {{ actors(type: \"Player\") {{ id name type }} abilities {{ gameID name }} }}", f=[x["report"]["fightID"]])
                 meus = [a["id"] for a in jogador(rp["masterData"]["actors"], x["name"])]
-                feitos.append({"rank": x, "luta": rp["fights"][0], **do_jogador(api, x["report"]["code"], rp["fights"][0], meus)})
+                d = do_jogador(api, x["report"]["code"], rp["fights"][0], meus)
+                usadas = {e.get("abilityGameID") for k in ("golpes", "dano", "buffs") for e in d[k]}
+                nomes = {a["gameID"]: a["name"] for a in rp["masterData"].get("abilities") or [] if a["gameID"] in usadas}
+                feitos.append({"rank": x, "luta": rp["fights"][0], "nomes": nomes, **d})
             except (Falha, KeyError, IndexError, TypeError) as e:
                 status["avisos"].append(f"Pulei {x.get('name', '?')} no topo de {l['name']}: {e}")
         grava(saida / f"topo-{l['id']}.json.gz", feitos)
