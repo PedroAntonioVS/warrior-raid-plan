@@ -1,0 +1,39 @@
+# Baixa o log pedido em log/pedido.json e guarda os dados no branch dados-log, que só tem o último log.
+# A chave do Warcraft Logs fica nos Secrets do repositório (WCL_ID e WCL_SEGREDO) e só o passo Baixar a recebe.
+name: Baixar log
+on:
+  push:
+    branches: [main]
+    paths: [log/pedido.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: baixar-log
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Baixar
+        id: baixar
+        continue-on-error: true
+        env:
+          WCL_ID: ${{ secrets.WCL_ID }}
+          WCL_SEGREDO: ${{ secrets.WCL_SEGREDO }}
+        run: python3 log/baixar.py log/pedido.json "$RUNNER_TEMP/saida"
+      - name: Guardar no branch dados-log
+        env:
+          GH: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/saida"
+          git init -q -b dados-log
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Dados do último log"
+          git push -qf "https://x-access-token:${GH}@github.com/${GITHUB_REPOSITORY}.git" dados-log
+      - name: Avisar se falhou
+        if: steps.baixar.outcome == 'failure'
+        run: exit 1
