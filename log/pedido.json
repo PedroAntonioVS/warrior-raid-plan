@@ -1,6 +1,7 @@
 {
  "report": "bxprV8YvkTDNzKCc",
  "jogador": "Gromor Gorehowl",
- "topo": {"fights": [1, 57, 26, 31, 36, 19, 45, 9, 51, 14], "classe": "Warrior", "spec": "Fury", "quantos": 3, "parecidos": 4, "mediana": 3},
- "vez": 10
+ "kills": false,
+ "topo": {"fights": [1, 57, 26, 31, 36, 19, 45, 9, 51, 14], "classe": "Warrior", "spec": "Fury", "mediana": 3},
+ "vez": 11
 }

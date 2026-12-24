@@ -163,7 +163,12 @@ def escolher(api, l, topo, total):
             lista, n = lista + [x for x in pagina(n) if perto(x, .12)], n + 1
         grupos["parecidos"] = (lista, int(topo["parecidos"]))
     if topo.get("mediana") and total:
-        lista = pagina(max(1, round(total / 200)))
+        n = max(1, round(total / 200))
+        lista = pagina(n)
+        while not lista and n > 1:  # o ranking pode acabar antes do parse 50
+            n = n * 2 // 3
+            lista = pagina(n)
+        topo.setdefault("paginas", {})[l["id"]] = {"pagina": n, "parsePerto": round(100 - n * 1e4 / total)}
         grupos["mediana"] = ([x for x in lista if perto(x, .25)] or lista, int(topo["mediana"]))
     return grupos
 
@@ -216,7 +221,7 @@ def baixar(pedido, saida, status):
                 except (Falha, KeyError, IndexError, TypeError) as e:
                     status["avisos"].append(f"Pulei {x.get('name', '?')} em {l['name']}: {e}")
         grava(saida / f"topo-{l['id']}.json.gz", feitos)
-        status["topo"].append({"fight": l["id"], "boss": l["name"], **conta})
+        status["topo"].append({"fight": l["id"], "boss": l["name"], **conta, **topo.get("paginas", {}).get(l["id"], {})})
 
 
 def main():
