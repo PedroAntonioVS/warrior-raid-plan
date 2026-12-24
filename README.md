@@ -32,7 +32,7 @@ Plano de raid para Warrior Fury e Arms no World of Warcraft Forever, feito para 
 
 1. Crie `raids/AAAA-MM-DD.json`. Copie a última raid completa e troque os números.
 2. Coloque o nome do arquivo em `raids/index.json`.
-3. Rode `python3 conferir.py`. Ele avisa se faltar algo ou se um horário cair fora da luta.
+3. Rode `python3 conferir.py`. Ele avisa se faltar algo ou se um horário cair fora da luta. Se o código mudou, ele também atualiza o endereço dos arquivos em `index.html`.
 4. Suba os arquivos. Não é preciso mexer no código.
 
 A página calcula sozinha os títulos, o parse médio, a diferença para a kill anterior, o histórico, o tempo sem Windfury e a duração usada no plano de cada boss.

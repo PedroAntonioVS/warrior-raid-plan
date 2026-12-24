@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Confere os arquivos de raids/ antes de subir. Uso: python3 conferir.py"""
-import json, re, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
@@ -58,5 +58,14 @@ for n, r in raids.items():
     confere(n, r, n == ultima)
 if "claude.ai/" in "".join(p.read_text() for p in RAIZ.rglob("*") if p.suffix in {".html", ".js", ".json", ".md"}):
     erros.append("há um link privado do Claude nos arquivos públicos")
+# cada versão do código ganha um endereço próprio, para o navegador não misturar código antigo com dados novos
+pagina = RAIZ / "index.html"
+antes = depois = pagina.read_text()
+for js in ("guia.js", "app.js"):
+    marca = hashlib.sha256((RAIZ / js).read_bytes()).hexdigest()[:8]
+    depois = re.sub(rf'src="{js}(\?v=\w+)?"', f'src="{js}?v={marca}"', depois)
+if depois != antes:
+    pagina.write_text(depois)
+    avisos.append("index.html atualizado para a versão nova do código: suba este arquivo também")
 print("\n".join(["ERRO " + x for x in erros] + ["aviso " + x for x in avisos]) or f"Tudo certo: {len(raids)} raids, última em {raids[ultima]['data']}.")
 sys.exit(bool(erros))
