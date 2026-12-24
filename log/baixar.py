@@ -77,9 +77,9 @@ class Api:
         self.pontos, self.chamadas = {}, 0
 
     def q(self, corpo, **v):
-        tipos = {"code": "String!", "f": "[Int]", "ini": "Float", "fim": "Float", "alvo": "Int", "enc": "Int", "cl": "String", "sp": "String"}
+        tipos = {"code": "String!", "f": "[Int]", "ini": "Float", "fim": "Float", "alvo": "Int", "enc": "Int", "cl": "String", "sp": "String", "pag": "Int"}
         cab = ", ".join(f"${k}: {tipos[k]}" for k in v)
-        texto = f"query({cab}) {{ rateLimitData {{ limitPerHour pointsSpentThisHour pointsResetIn }} {corpo} }}"
+        texto = f"query({cab}) {{ rateLimitData {{ limitPerHour pointsSpentThisHour pointsResetIn databaseLimitPerHour databasePointsSpentThisHour }} {corpo} }}"
         r = pedir(BASE + "/api/v2/client", json.dumps({"query": texto, "variables": v}).encode(), self.cab)
         self.chamadas += 1
         d = r.get("data") or {}
@@ -98,17 +98,22 @@ class Api:
             raise Falha(f"O log {code} não existe ou é privado.")
         return r
 
-    def eventos(self, code, luta, args, **v):
-        """Todas as páginas de eventos de uma luta. Só para quando nextPageTimestamp vem vazio."""
-        sai, ini = [], luta["startTime"]
-        while ini is not None:
-            e = self.report(code, f"events(fightIDs: $f, startTime: $ini, endTime: $fim, limit: 10000, {args}) {{ data nextPageTimestamp }}",
-                            f=[luta["id"]], ini=ini, fim=luta["endTime"], **v)["events"]
-            sai += e["data"] or []
-            prox = e["nextPageTimestamp"]
-            if prox is not None and prox <= ini:
-                raise Falha("A paginação dos eventos não avançou.")
-            ini = prox
+    def eventos(self, code, luta, pedidos, alvo):
+        """Vários tipos de evento de uma luta em um pedido só. Cada um segue até o seu nextPageTimestamp vir vazio."""
+        sai, falta = {k: [] for k in pedidos}, {k: luta["startTime"] for k in pedidos}
+        while falta:
+            corpo = " ".join(f"{k}: events(fightIDs: $f, startTime: {ini!r}, endTime: $fim, limit: 10000, {pedidos[k]}) {{ data nextPageTimestamp }}"
+                             for k, ini in falta.items())
+            r = self.report(code, corpo, f=[luta["id"]], fim=luta["endTime"], alvo=alvo)
+            for k, ini in list(falta.items()):
+                sai[k] += r[k]["data"] or []
+                prox = r[k]["nextPageTimestamp"]
+                if prox is None:
+                    del falta[k]
+                elif prox <= ini:
+                    raise Falha("A paginação dos eventos não avançou.")
+                else:
+                    falta[k] = prox
         return sai
 
 
@@ -126,18 +131,41 @@ def jogador(atores, nome):
 def do_jogador(api, code, luta, ids):
     """Golpes com Rage, dano, buffs recebidos e equipamento de um jogador em uma luta."""
     eu = next((i for i in ids if i in (luta.get("friendlyPlayers") or [])), ids[0])
-    return {
-        "id": eu,
-        "golpes": api.eventos(code, luta, "dataType: Casts, sourceID: $alvo, includeResources: true", alvo=eu),
-        "dano": api.eventos(code, luta, "dataType: DamageDone, sourceID: $alvo, includeResources: true", alvo=eu),
-        "buffs": api.eventos(code, luta, "dataType: Buffs, targetID: $alvo", alvo=eu),
-        "equipamento": api.eventos(code, luta, "dataType: CombatantInfo, sourceID: $alvo", alvo=eu),
-    }
+    return {"id": eu, **api.eventos(code, luta, {
+        "golpes": "dataType: Casts, sourceID: $alvo, includeResources: true",
+        "dano": "dataType: DamageDone, sourceID: $alvo, includeResources: true",
+        "buffs": "dataType: Buffs, targetID: $alvo",
+        "equipamento": "dataType: CombatantInfo, sourceID: $alvo",
+    }, eu)}
 
 
 def grava(p, dado):
     texto = json.dumps(dado, ensure_ascii=False, separators=(",", ":")).encode()
     p.write_bytes(gzip.compress(texto, 9, mtime=0) if p.suffix == ".gz" else texto)
+
+
+def escolher(api, l, topo, total):
+    """Quem comparar com a luta l: topo (os primeiros), parecidos (os melhores com duração perto da dele) e mediana (parse perto de 50)."""
+    def pagina(n):
+        k = api.q("worldData { encounter(id: $enc) { characterRankings(className: $cl, specName: $sp, metric: dps, page: $pag) } }",
+                  enc=l["encounterID"], cl=topo["classe"], sp=topo["spec"], pag=n)["worldData"]["encounter"]["characterRankings"]
+        return (k or {}).get("rankings") or []
+    dur = l["endTime"] - l["startTime"]
+    perto = lambda x, folga: abs(x["duration"] / dur - 1) <= folga
+    grupos, primeira = {}, []
+    if topo.get("quantos") or topo.get("parecidos"):
+        primeira = pagina(1)
+    if topo.get("quantos"):
+        grupos["topo"] = (primeira, int(topo["quantos"]))
+    if topo.get("parecidos"):
+        lista, n = [x for x in primeira if perto(x, .12)], 2
+        while len(lista) < 2 * int(topo["parecidos"]) and n <= 4:
+            lista, n = lista + [x for x in pagina(n) if perto(x, .12)], n + 1
+        grupos["parecidos"] = (lista, int(topo["parecidos"]))
+    if topo.get("mediana") and total:
+        lista = pagina(max(1, round(total / 200)))
+        grupos["mediana"] = ([x for x in lista if perto(x, .25)] or lista, int(topo["mediana"]))
+    return grupos
 
 
 def baixar(pedido, saida, status):
@@ -156,34 +184,39 @@ def baixar(pedido, saida, status):
     if kills:
         r["rankings"] = api.report(code, "rankings(fightIDs: $f, playerMetric: dps)", f=[l["id"] for l in kills])["rankings"]
     grava(saida / "resumo.json", r)
-    for l in kills:
+    for l in kills if pedido.get("kills", True) else []:
         d = {"luta": l, **do_jogador(api, code, l, ids)}
         d["raid"] = api.report(code, "dano: table(fightIDs: $f, dataType: DamageDone) debuffs: table(fightIDs: $f, dataType: Debuffs, hostilityType: Enemies) "
                                      "mortes: table(fightIDs: $f, dataType: Deaths)", f=[l["id"]])
         grava(saida / f"kill-{l['id']}.json.gz", d)
         status["kills"].append({"fight": l["id"], "boss": l["name"], **{k: len(d[k]) for k in ("golpes", "dano", "buffs", "equipamento")}})
     topo = pedido.get("topo") or {}
-    for l in kills:
-        if l["id"] not in topo.get("fights", []):
-            continue
-        k = api.q("worldData { encounter(id: $enc) { characterRankings(className: $cl, specName: $sp, metric: dps) } }",
-                  enc=l["encounterID"], cl=topo["classe"], sp=topo["spec"])["worldData"]["encounter"]["characterRankings"]
-        lista, feitos = (k or {}).get("rankings") or [], []
-        for x in lista[: int(topo.get("quantos", 8))]:
-            if api.sobra() < RESERVA:
-                status["avisos"].append(f"Parei no {len(feitos)}º do topo de {l['name']} para não estourar o limite da hora.")
-                break
-            try:
-                rp = api.report(x["report"]["code"], f"fights(fightIDs: $f) {{ {FIGHTS} }} masterData {{ actors(type: \"Player\") {{ id name type }} abilities {{ gameID name }} }}", f=[x["report"]["fightID"]])
-                meus = [a["id"] for a in jogador(rp["masterData"]["actors"], x["name"])]
-                d = do_jogador(api, x["report"]["code"], rp["fights"][0], meus)
-                usadas = {e.get("abilityGameID") for k in ("golpes", "dano", "buffs") for e in d[k]}
-                nomes = {a["gameID"]: a["name"] for a in rp["masterData"].get("abilities") or [] if a["gameID"] in usadas}
-                feitos.append({"rank": x, "luta": rp["fights"][0], "nomes": nomes, **d})
-            except (Falha, KeyError, IndexError, TypeError) as e:
-                status["avisos"].append(f"Pulei {x.get('name', '?')} no topo de {l['name']}: {e}")
+    totais = {x["fightID"]: c.get("totalParses") for x in (r.get("rankings") or {}).get("data", []) for papel in x["roles"].values()
+              for c in papel["characters"] if c.get("name", "").casefold() == nome.casefold()}
+    por_id = {l["id"]: l for l in kills}
+    for l in (por_id[i] for i in topo.get("fights", []) if i in por_id):
+        feitos, conta = [], {}
+        for grupo, (lista, quer) in escolher(api, l, topo, totais.get(l["id"])).items():
+            conta[grupo] = 0
+            for x in lista[: quer * 2 + 2]:
+                if conta[grupo] == quer:
+                    break
+                if api.sobra() < RESERVA:
+                    status["avisos"].append(f"Parei em {l['name']}, no grupo {grupo}, para não estourar o limite da hora.")
+                    break
+                try:
+                    cod, ft = x["report"]["code"], x["report"]["fightID"]
+                    rp = api.report(cod, f"fights(fightIDs: $f) {{ {FIGHTS} }} masterData {{ actors {{ id name type subType }} abilities {{ gameID name }} }}", f=[ft])
+                    d = do_jogador(api, cod, rp["fights"][0], [a["id"] for a in jogador(rp["masterData"]["actors"], x["name"])])
+                    usadas = {e.get("abilityGameID") for k in ("golpes", "dano", "buffs") for e in d[k]}
+                    nomes = {a["gameID"]: a["name"] for a in rp["masterData"].get("abilities") or [] if a["gameID"] in usadas}
+                    chefes = [a["id"] for a in rp["masterData"]["actors"] if a.get("subType") == "Boss"]
+                    feitos.append({"grupo": grupo, "rank": x, "luta": rp["fights"][0], "nomes": nomes, "chefes": chefes, **d})
+                    conta[grupo] += 1
+                except (Falha, KeyError, IndexError, TypeError) as e:
+                    status["avisos"].append(f"Pulei {x.get('name', '?')} em {l['name']}: {e}")
         grava(saida / f"topo-{l['id']}.json.gz", feitos)
-        status["topo"].append({"fight": l["id"], "boss": l["name"], "jogadores": len(feitos)})
+        status["topo"].append({"fight": l["id"], "boss": l["name"], **conta})
 
 
 def main():
