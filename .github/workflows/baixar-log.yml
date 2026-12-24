@@ -24,6 +24,15 @@ jobs:
         env:
           WCL_ID: ${{ secrets.WCL_ID }}
           WCL_SEGREDO: ${{ secrets.WCL_SEGREDO }}
+          # só diz se existe ou não, nunca o valor
+          WCL_ACHADOS: >-
+            WCL_ID=${{ secrets.WCL_ID != '' }}
+            WCL_SEGREDO=${{ secrets.WCL_SEGREDO != '' }}
+            WCL_SECRET=${{ secrets.WCL_SECRET != '' }}
+            CLIENT_ID=${{ secrets.CLIENT_ID != '' }}
+            CLIENT_SECRET=${{ secrets.CLIENT_SECRET != '' }}
+            Variables.WCL_ID=${{ vars.WCL_ID != '' }}
+            Variables.WCL_SEGREDO=${{ vars.WCL_SEGREDO != '' }}
         run: python3 log/baixar.py log/pedido.json "$RUNNER_TEMP/saida"
       - name: Guardar no branch dados-log
         env:

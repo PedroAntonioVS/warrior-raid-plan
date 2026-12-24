@@ -172,7 +172,9 @@ def main():
     falta = False
     try:
         if not (os.environ.get("WCL_ID") and os.environ.get("WCL_SEGREDO")):
-            raise SemChave("Falta guardar WCL_ID e WCL_SEGREDO nos Secrets do repositório.")
+            falta_qual = " e ".join(n for n in ("WCL_ID", "WCL_SEGREDO") if not os.environ.get(n))
+            status["achados"] = os.environ.get("WCL_ACHADOS", "").split()
+            raise SemChave(f"Falta guardar {falta_qual} nos Secrets do repositório.")
         baixar(pedido, saida, status)
         status["ok"] = True
     except Falha as e:
