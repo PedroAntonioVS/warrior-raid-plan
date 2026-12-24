@@ -31,7 +31,7 @@
    "pocao": [249],
    "leitura": "Um Death Wish no pull e tudo de novo no final.",
    "semWindfury": [
-    [84, 130]
+    [83, 131]
    ]
   },
   "anara": {
@@ -59,7 +59,8 @@
    "pocao": [18, 221],
    "leitura": "Death Wish e poção certos nas duas pontas.",
    "semWindfury": [
-    [55, 103]
+    [61, 104],
+    [121, 167]
    ]
   },
   "battalion": {
@@ -73,7 +74,7 @@
    "pocao": [],
    "leitura": "Death Wish bom. Faltou poção.",
    "semWindfury": [
-    [126, 184]
+    [125, 185]
    ]
   },
   "kathris": {
@@ -88,7 +89,7 @@
    "leitura": "Recklessness no Execute, mas sem Death Wish. Junte os dois no final.",
    "semWindfury": [
     [0, 93],
-    [103, 156]
+    [98, 157]
    ]
   },
   "sylvestris": {
@@ -132,7 +133,7 @@
    "pocao": [],
    "leitura": "Cabiam dois Death Wish e duas poções, como fizeram os 4 tops que olhei.",
    "semWindfury": [
-    [96, 230]
+    [95, 230]
    ]
   },
   "bandalar": {
@@ -150,7 +151,7 @@
  },
  "notasDoPlano": {
   "gharalis": "Na sua, de 3:53, cabem dois: um no pull e outro em 3:05, que pega o Execute do crocodilo com +20% de dano.",
-  "kathris": "No seu log o Execute abriu em 2:31, bem antes do fim, então há tempo de juntar Recklessness com o segundo Death Wish.",
+  "kathris": "Na sua kill, ela chegou a 20% em 1:55, mas com o pulo e os Fragmented Souls você só voltou ao Execute em 2:31. Ainda há tempo de juntar Recklessness com o segundo Death Wish.",
   "council": "No dia 22, um Maul do Baelin matou você em um golpe em 0:53, logo após o tank cair."
  },
  "destaques": [
@@ -175,8 +176,8 @@
    {
     "nome": "Windfury",
     "quem": "Xamãs: Moltin e Jyndø",
-    "porque": "Windfury e Flametongue não acumulam: um anula o outro. O Flametongue aparece no lugar dele em seis das oito falhas. No Gharalis e no Sylvestris não aparece: ali, a causa provável é distância do totem.",
-    "mensagem": "Combinem para o melee ficar sempre no Windfury, sem Flametongue perto da gente? Quando o boss andar, recoloca o totem, e confere antes dos 20%. No Stillwind ficamos sem do 1:36 até o fim."
+    "porque": "Windfury e Flametongue não acumulam: um anula o outro. O Flametongue aparece no lugar dele em seis das oito falhas. No Gharalis e no Sylvestris não aparece: ali, a causa provável é distância do totem. Os 8 melhores no Stillwind nunca ficaram 40 s sem ele.",
+    "mensagem": "Combinem para o melee ficar sempre no Windfury, sem Flametongue perto da gente? Quando o boss andar, recoloca o totem, e confere antes dos 20%. No Stillwind ficamos sem do 1:35 até o fim."
    },
    {
     "nome": "Faerie Fire",

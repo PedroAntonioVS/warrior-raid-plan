@@ -26,6 +26,7 @@ Plano de raid para Warrior Fury e Arms no World of Warcraft Forever, feito para 
 | `conferir.py` | Procura erros nos arquivos das raids |
 | `log/pedido.json` | Qual log baixar pela API do Warcraft Logs |
 | `log/baixar.py` | Baixa o log pedido |
+| `log/analisar.py` | Mede os dados baixados e compara com uma raid salva |
 
 ## Adicionar uma raid
 
@@ -68,6 +69,8 @@ Mudar `log/pedido.json` na `main` inicia a automação `Baixar log`. Ela grava n
 - `topo-N.json.gz`: o mesmo, dos melhores do ranking, só para as lutas em `topo.fights`.
 
 Para funcionar, o repositório precisa dos Secrets `WCL_ID` e `WCL_SEGREDO`, de uma chave criada em https://forever.warcraftlogs.com/api/clients/ e com os novos limites ligados em https://forever.warcraftlogs.com/profile. A chave nunca fica nos arquivos.
+
+Para medir: `git fetch origin dados-log`, extraia o branch em uma pasta vazia com `git archive` e rode `python3 log/analisar.py PASTA AAAA-MM-DD`.
 
 ## Testar no computador
 
