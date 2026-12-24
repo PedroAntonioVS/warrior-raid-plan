@@ -37,8 +37,8 @@ def confere(nome, r, ultima):
                 if c not in k:
                     e(f"{b}: falta {c}, usado nas abas Logs e Grupo")
     comp = r.get("comparacao")
-    if comp and comp["boss"] not in r["kills"]:
-        e("comparacao usa um boss que não está em kills")
+    if comp and "texto" not in comp and comp.get("boss") not in r["kills"]:
+        e("comparacao precisa de texto ou de um boss que esteja em kills")
     for item in r.get("gear", {}).values():
         if item not in ITENS:
             avisos.append(f"{nome}: {item} não está em guia.js, então aparece sem foto e sem link")

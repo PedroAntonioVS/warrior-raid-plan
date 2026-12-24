@@ -29,7 +29,7 @@
    "deathWish": [14, 246],
    "recklessness": [248],
    "pocao": [249],
-   "leitura": "Um Death Wish no pull e tudo de novo no final.",
+   "leitura": "Um Death Wish no pull e tudo de novo no final. Bloodthirst ficou em 36% do possível; em lutas parecidas, de 50% a 79%.",
    "semWindfury": [
     [83, 131]
    ]
@@ -43,7 +43,7 @@
    "deathWish": [7],
    "recklessness": [],
    "pocao": [],
-   "leitura": "Death Wish no pull é aceitável aqui. Faltaram Recklessness e poção no Execute.",
+   "leitura": "Death Wish no pull é aceitável aqui. Faltou poção no Execute. O Recklessness ainda estava em cooldown.",
    "semWindfury": [
     [97, 153]
    ]
@@ -57,7 +57,7 @@
    "deathWish": [17, 205],
    "recklessness": [],
    "pocao": [18, 221],
-   "leitura": "Death Wish e poção certos nas duas pontas.",
+   "leitura": "Cooldowns certos. Faltou Cleave com os Horrors vivos: quem fez mais dano usou de 16 a 19 por minuto, e você, nenhum.",
    "semWindfury": [
     [61, 104],
     [121, 167]
@@ -72,7 +72,7 @@
    "deathWish": [6, 188],
    "recklessness": [],
    "pocao": [],
-   "leitura": "Death Wish bom. Faltou poção.",
+   "leitura": "Death Wish bom. Faltou poção: os 4 jogadores com luta parecida usaram duas.",
    "semWindfury": [
     [125, 185]
    ]
@@ -116,7 +116,7 @@
    "deathWish": [8, 205],
    "recklessness": [],
    "pocao": [],
-   "leitura": "Dois Death Wish, bom. Em 3:05 o segundo pegaria o Execute com +20%. Faltou poção.",
+   "leitura": "Único boss em que o parse caiu. No dia 17 você usou duas poções e Recklessness; desta vez, nenhum dos dois.",
    "semWindfury": [
     [0, 69]
    ],
@@ -131,7 +131,7 @@
    "deathWish": [165],
    "recklessness": [],
    "pocao": [],
-   "leitura": "Cabiam dois Death Wish e duas poções, como fizeram os 4 tops que olhei.",
+   "leitura": "Cabiam dois Death Wish e duas poções, como fizeram os 4 jogadores com luta parecida.",
    "semWindfury": [
     [95, 230]
    ]
@@ -145,39 +145,46 @@
    "deathWish": [41],
    "recklessness": [52],
    "pocao": [107],
-   "leitura": "Gastar nos Treants é o que 3 de 4 tops fazem. Aqui a diferença é a força dos golpes.",
+   "leitura": "Cabiam dois Death Wish: 3 dos 4 jogadores com luta igual usaram um no pull e outro perto de 3:10. O seu saiu em 0:40.",
    "semWindfury": []
   }
  },
  "notasDoPlano": {
   "gharalis": "Na sua, de 3:53, cabem dois: um no pull e outro em 3:05, que pega o Execute do crocodilo com +20% de dano.",
   "kathris": "Na sua kill, ela chegou a 20% em 1:55, mas com o pulo e os Fragmented Souls você só voltou ao Execute em 2:31. Ainda há tempo de juntar Recklessness com o segundo Death Wish.",
-  "council": "No dia 22, um Maul do Baelin matou você em um golpe em 0:53, logo após o tank cair."
+  "council": "No dia 22, um Maul do Baelin matou você em um golpe em 0:53, logo após o tank cair.",
+  "gloomlurker": "Com um Horror perto do boss, troque Heroic Strike por Cleave."
  },
  "destaques": [
   {
-   "titulo": "Dois Death Wish no Stillwind",
-   "texto": "Os 4 tops com kill entre 3:17 e 4:15 usaram dois, com duas poções."
+   "titulo": "Heroic Strike e Cleave mais cedo",
+   "texto": "Você espera chegar a 67 de Rage e, somando os dois, usa 9,6 por minuto. Quem faz parse 92 começa em 50 e usa 12,3."
   },
   {
-   "titulo": "Mighty Rage em todo boss",
-   "texto": "Faltou poção em 4 das 10 kills: Battalion, Gharalis, Anara e Stillwind. Nas outras você tomou Major Frenzy; o topo usa Mighty Rage, que também dá Rage."
+   "titulo": "Poção em toda kill",
+   "texto": "Faltou em 4 das 10: Battalion, Gharalis, Anara e Stillwind. Nas 94 kills de outros jogadores que comparei, ela aparece em 88, sempre Mighty Rage."
   },
   {
    "titulo": "O que já está bom",
-   "texto": "95% do tempo ativo, Bloodrage no cooldown, só 4% da Rage de habilidades perdida e nenhuma morte nas kills."
+   "texto": "Bloodthirst, Whirlwind e tempo batendo iguais aos de quem faz parse 92. Nenhuma morte, e o Recklessness saiu em 4 bosses, perto do máximo que o cooldown permite."
   }
  ],
  "grupo": {
   "numeros": [
-   ["8,6%", "do seu dano veio do Windfury; em três tops, 9% a 13%"]
+   ["8,5%", "do seu dano veio do Windfury; em 94 kills de outros jogadores, 11,4%"]
   ],
   "pedidos": [
    {
     "nome": "Windfury",
     "quem": "Xamãs: Moltin e Jyndø",
-    "porque": "Windfury e Flametongue não acumulam: um anula o outro. O Flametongue aparece no lugar dele em seis das oito falhas. No Gharalis e no Sylvestris não aparece: ali, a causa provável é distância do totem. Os 8 melhores no Stillwind nunca ficaram 40 s sem ele.",
+    "porque": "Windfury e Flametongue não acumulam: um anula o outro. O Flametongue aparece no lugar dele em seis das oito falhas. No Gharalis e no Sylvestris não aparece: ali, a causa provável é distância do totem. Nas suas kills, faltou por mais de 40 s em 8 de 10. Nas 94 kills de outros jogadores que comparei, em 4.",
     "mensagem": "Combinem para o melee ficar sempre no Windfury, sem Flametongue perto da gente? Quando o boss andar, recoloca o totem, e confere antes dos 20%. No Stillwind ficamos sem do 1:35 até o fim."
+   },
+   {
+    "nome": "Sunder Armor no Minderel",
+    "quem": "Tanques e warriors, você também",
+    "porque": "Ali o Sunder não passou de 3 dos 5 stacks. Seus golpes no boss pegaram em média 2.700 de armadura; nos outros grupos, perto de 1.250. Nos outros bosses ele esteve completo a maior parte do tempo.",
+    "mensagem": "No Minderel, vamos fechar os 5 Sunder no boss logo no começo e manter? Na última ele não passou de 3. Eu ajudo a subir."
    },
    {
     "nome": "Faerie Fire",
@@ -200,78 +207,76 @@
   ],
   "bom": [
    ["Battle Shout", "93% a 100% em todas as kills"],
-   ["Sunder Armor", "86% a 100% no boss"],
+   ["Sunder Armor", "Completo a maior parte do tempo, menos no Minderel"],
    ["Blessing of Might e Kings", "100% em todas as kills"]
   ],
-  "suaParte": "Você entrou sem flask nas três primeiras kills: Bandalar, Old Gloomlurker e Ancient of Decay. Do Time-Lost Battalion em diante, ficou ativo."
+  "suaParte": "Você entrou sem flask nas três primeiras kills: Bandalar, Old Gloomlurker e Ancient of Decay. A sua, Flask of Natural Aggression, dá 2% de crítico no Hyjal, então tome antes do primeiro boss. No Sylvestris e no Gharalis, as armas estavam sem pedra."
  },
  "comparacao": {
-  "titulo": "O topo bate mais forte com os mesmos botões",
-  "boss": "stillwind",
-  "topo": {
-   "quem": "Fury do top 30",
-   "duracao": 220,
-   "dps": 987,
-   "link": "https://forever.warcraftlogs.com/reports/6kvL3G2gzqjwxWC8?fight=35&type=damage-done&source=14"
-  },
+  "titulo": "Quem faz parse 92 bate igual, com mais crítico",
+  "texto": "DPS por fonte, na média dos 10 bosses: você com 651, contra 810 de 30 kills de Fury com parse perto de 92. O attack power é quase o mesmo. Eles têm mais Windfury, usam Heroic Strike antes e dão mais crítico: 35% dos golpes brancos, contra 31% dos seus, e 45% dos Executes, contra 34%. As lutas deles foram um pouco mais curtas.",
+  "rotulo": "Parse 92",
   "fontes": [
-   ["Golpes brancos", 196, 237],
-   ["Heroic Strike", 73, 143],
-   ["Execute", 111, 126],
-   ["Bloodthirst", 94, 94],
-   ["Whirlwind", 71, 119],
-   ["Windfury Totem", 34, 93],
-   ["Overpower, Rend e Spearing Strike", 3, 78],
-   ["Sangramento, procs e dinamite", 36, 99]
+   ["Golpes brancos", 173, 191],
+   ["Whirlwind", 109, 106],
+   ["Execute", 90, 107],
+   ["Bloodthirst", 80, 92],
+   ["Heroic Strike", 59, 87],
+   ["Windfury Totem", 56, 89],
+   ["Cleave", 52, 51],
+   ["Sangramento", 26, 33],
+   ["Overpower e Rend", 3, 16],
+   ["Trinkets, dinamite e outros", 3, 38]
   ]
  },
  "rotacao": {
   "fury": {
-   "titulo": "Seu Stillwind contra os 8 melhores",
+   "titulo": "Suas 10 kills contra 30 de parse 92",
+   "coluna": "Parse 92",
    "linhas": [
     {
-     "nome": "Heroic Strikes por minuto",
-     "voce": "9,7",
-     "topo": "15,5",
+     "nome": "Heroic Strike e Cleave por minuto",
+     "voce": "9,6",
+     "topo": "12,3",
      "pior": true
     },
     {
      "nome": "Rage ao usar Heroic Strike",
-     "voce": "73",
+     "voce": "67",
      "topo": "50",
      "pior": true
     },
     {
-     "nome": "Tempo com a Rage quase cheia",
-     "voce": "11%",
-     "topo": "4%",
+     "nome": "Overpower e Rend por minuto",
+     "voce": "0,3",
+     "topo": "1,8",
      "pior": true
     },
     {
-     "nome": "Overpower e Rend por minuto",
-     "voce": "0",
-     "topo": "4,3",
+     "nome": "Golpes brancos que erram",
+     "voce": "12%",
+     "topo": "9%",
      "pior": true
     },
     {
      "nome": "Bloodthirst, do máximo possível",
-     "voce": "94%",
-     "topo": "83%",
+     "voce": "71%",
+     "topo": "70%",
      "pior": false
     },
     {
      "nome": "Whirlwind, do máximo possível",
-     "voce": "90%",
-     "topo": "83%",
+     "voce": "80%",
+     "topo": "81%",
      "pior": false
     }
    ],
-   "nota": "Só a parte antes do Execute. A sua luta durou 3:50 e a do topo, 2:08 em média.",
+   "nota": "Média dos mesmos 10 bosses, só a parte antes do Execute.",
    "frases": {
-    "Whirlwind e Bloodthirst": "Aqui você já está bem",
-    "Heroic Strike": "É a sua maior diferença para o topo"
+    "Whirlwind e Bloodthirst": "Aqui você já está igual a quem faz parse 92",
+    "Heroic Strike": "É a maior diferença que depende só de você"
    },
-   "erro": "Segurar Rage. No Stillwind a sua média foi 61, e a do topo, 45."
+   "erro": "Segurar Rage. Você usou Heroic Strike com 67 de Rage; quem faz parse 92, com 50."
   }
  },
  "gear": {
@@ -294,6 +299,6 @@
   "À distância": "Flightblade Throwing Axe"
  },
  "checklist": {
-  "flask": "Antes do primeiro boss: no dia 22 você só tomou a partir do quarto"
+  "flask": "Natural Aggression, antes do primeiro boss: no dia 22 você só tomou a partir do quarto"
  }
 }

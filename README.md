@@ -50,8 +50,8 @@ Os horários são em segundos desde o início da luta.
 | `notasDoPlano` | Frase extra no plano de um boss |
 | `destaques` | Os três avisos no topo da aba Logs |
 | `grupo` | `numeros`, `pedidos`, `bom` e `suaParte`, da aba Grupo |
-| `comparacao` | DPS por fonte contra um jogador do topo |
-| `rotacao` | Comparação com o topo na aba Rotação, por spec |
+| `comparacao` | DPS por fonte contra outros jogadores. Com `texto` e `rotulo`, vale para a raid toda; com `boss` e `topo`, para uma luta |
+| `rotacao` | Comparação na aba Rotação, por spec. `coluna` é o nome do outro grupo |
 | `gear` | Peça usada em cada slot. As que estão na BiS já aparecem marcadas |
 | `checklist` | Troca o texto de um item do checklist |
 
@@ -66,7 +66,7 @@ Mudar `log/pedido.json` na `main` inicia a automação `Baixar log`. Ela grava n
 - `status.json`: se deu certo, o motivo de uma falha e os pontos gastos.
 - `resumo.json`: lutas, jogadores, habilidades e parses.
 - `kill-N.json.gz`: golpes com Rage, dano, buffs e equipamento do jogador, e as tabelas da raid.
-- `topo-N.json.gz`: o mesmo, dos melhores do ranking, só para as lutas em `topo.fights`.
+- `topo-N.json.gz`: o mesmo, de outros jogadores, só para as lutas em `topo.fights`. `quantos` traz os primeiros do ranking, `parecidos` os melhores com luta de duração parecida e `mediana` os do fim do ranking público, que hoje fica perto do parse 92.
 
 Para funcionar, o repositório precisa dos Secrets `WCL_ID` e `WCL_SEGREDO`, de uma chave criada em https://forever.warcraftlogs.com/api/clients/ e com os novos limites ligados em https://forever.warcraftlogs.com/profile. A chave nunca fica nos arquivos.
 

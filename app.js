@@ -114,8 +114,8 @@ $('asks').innerHTML=g.pedidos.map(({nome:n,quem:w,porque:d,mensagem:m})=>`<div c
 $('gb').innerHTML=(g.bom||[]).map(([a,b])=>`<div><b>${a}</b><span class="dim">${b}</span></div>`).join('');$('gp').innerHTML=g.suaParte||'';$('gs').hidden=!g.suaParte;
 }
 function comparar(){
-const r=com('comparacao'),c=r?.comparacao,k=r?.kills[c.boss];$('comp').hidden=!k;if(!k)return;
-$('ct').textContent=c.titulo;$('cl').innerHTML=`DPS por fonte no ${nome(c.boss)}. Você em ${f(k.duracao)}, com ${k.dps} de DPS; um ${c.topo.quem} em ${f(c.topo.duracao)}, com <a href="${c.topo.link}">${c.topo.dps}</a>.${velha(r)}`;$('cq').textContent=c.topo.quem.replace(/^.* do t/,'T');
+const r=com('comparacao'),c=r?.comparacao,k=c&&(c.boss?r.kills[c.boss]:c.texto);$('comp').hidden=!k;if(!k)return;
+$('ct').textContent=c.titulo;$('cl').innerHTML=(c.texto||`DPS por fonte no ${nome(c.boss)}. Você em ${f(k.duracao)}, com ${k.dps} de DPS; um ${c.topo.quem} em ${f(c.topo.duracao)}, com <a href="${c.topo.link}">${c.topo.dps}</a>.`)+velha(r);$('cq').textContent=c.rotulo||'Top 30';
 const m=Math.max(...c.fontes.flatMap(x=>x.slice(1)))/100;
 $('cmp').innerHTML=c.fontes.map(([n,a,b])=>`<div class="cmp"><strong>${n}</strong><i style="width:${a/m}%"></i><em>${a}</em><i class="a" style="width:${b/m}%"></i><em>${b}</em></div>`).join('');
 }
@@ -136,7 +136,7 @@ function draw(){
  const sk=SK[b.id]||[],row=([n,e,w,k])=>`<div class="sk"><div><b>${n}</b>${TG[k]?`<span class="tag">${TG[k]}</span>`:''}<small>${e}</small></div><div>${w}</div></div>`,G=(h,ks)=>{const a=sk.filter(x=>ks.includes(x[3]));return a.length?`<div class="sg"><h4>${h}</h4>${a.sort((x,y)=>ks.indexOf(x[3])-ks.indexOf(y[3])).map(row).join('')}</div>`:''},o=sk.filter(x=>x[3]=='n');
  $('sks').innerHTML=`<h3>Skills do boss</h3>${G('Sua parte','ifab')}${G('Posição e cuidado','sd')}${o.length?`<details class="more"><summary>${o.length==1?'Mais 1 skill':'Mais '+o.length+' skills'} sem ação direta sua</summary>${o.map(row).join('')}</details>`:''}<details class="more"><summary>Resumo: faça e evite</summary><div class="fe"><div><strong>Faça</strong><ul>${li(b.d)}</ul></div><div class="no"><strong>Evite</strong><ul>${li(b.n)}</ul></div></div></details>`;
  const rr=com('rotacao'),ro=rr?.rotacao[st.spec];
- $('vs').innerHTML=ro?.linhas?`<h3>${ro.titulo}</h3><div class="vh"><span></span><span>Você</span><span>Topo</span></div>${ro.linhas.map(x=>`<div class="vr${x.pior?' w':''}"><span>${x.nome}</span><b>${x.voce}</b><b>${x.topo}</b></div>`).join('')}<p class="dim">${ro.nota}${velha(rr)}</p>`:'';$('rt').textContent=s.n;$('rs').textContent=s.s;
+ $('vs').innerHTML=ro?.linhas?`<h3>${ro.titulo}</h3><div class="vh"><span></span><span>Você</span><span>${ro.coluna||'Topo'}</span></div>${ro.linhas.map(x=>`<div class="vr${x.pior?' w':''}"><span>${x.nome}</span><b>${x.voce}</b><b>${x.topo}</b></div>`).join('')}<p class="dim">${ro.nota}${velha(rr)}</p>`:'';$('rt').textContent=s.n;$('rs').textContent=s.s;
  $('rb').innerHTML=s.r.map(([x,n,c])=>`<i class="${c}" style="left:${x}%"><span${x>80?' style="transform:translateX(-82%)"':''}>${n}</span></i>`).join('');$('rb').setAttribute('aria-label','Barra de Rage de 0 a 100. '+s.r.map(x=>x[1]).join(', '));
  $('st').innerHTML=s.st.map(([n,d])=>`<li><div><b>${n}</b><span class="dim">${d+(ro?.frases?.[n]?'. '+ro.frases[n]:'')}</span></div></li>`).join('');$('ex').textContent=s.ex;$('mt').innerHTML=Array.isArray(s.mt)?s.mt.map(([a,b])=>`<span class="mo"><b>${a}</b>${b}</span>`).join('')+`<span class="mo dim">${s.mn}</span>`:s.mt;$('er').innerHTML=ro?.erro||s.er;
  bis();count();tick();

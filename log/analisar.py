@@ -32,7 +32,20 @@ def medir(d, nomes, chefes=()):
     furos = [[int(a), int(b)] for a, b in zip(marcos, marcos[1:]) if b - a > 40]
     ft = lambda a, b: sum(1 for t, n, _ in dano if n.startswith("Flametongue") and a < t < b)
     pocao = [int(t) for t, n, _ in golpes if n in ("Major Frenzy Potion", "Mighty Rage Potion", "Mighty Rage")]
-    return {"duracao": int(dur), "execute": int(ex[0]) if ex else None, "dps": round(sum(e["amount"] + e.get("absorbed", 0) for _, _, e in dano) / dur),
+    soma = {}
+    for _, n, e in dano:
+        soma[n] = soma.get(n, 0) + e.get("amount", 0) + e.get("absorbed", 0)
+    total = sum(soma.values()) or 1
+    tabela = [e.get("hitType") for _, n, e in dano if n == "Melee"]  # 0 errou, 1 normal, 2 critico, 6 de raspao, 7 esquivou, 8 aparou
+    tex = [e.get("hitType") for _, n, e in dano if n == "Execute"]
+    pct = lambda lista, x: round(lista.count(x) / len(lista) * 100, 1) if lista else None
+    ts = sorted([0, dur] + [t for t, _, _ in golpes] + [t for t, n, _ in dano if n == "Melee"])
+    ap = [e["attackPower"] for _, _, e in golpes if e.get("resourceActor") == 1 and e.get("attackPower")]
+    extra = {"cleavePorMin": por_min("Cleave"), "ap": round(st.mean(ap)) if ap else None, "criticoBranco": pct(tabela, 2), "erroBranco": pct(tabela, 0),
+             "criticoExecute": pct(tex, 2), "paradoPct": round(sum(b - a for a, b in zip(ts, ts[1:]) if b - a > 4) / dur * 100, 1),
+             "windfuryPct": round(sum(v for n, v in soma.items() if n.startswith("Windfury")) / total * 100, 1),
+             "falhasWF": len(furos), "pocoes": len(pocao), "fontes": {n: v / dur for n, v in soma.items()}}
+    return {**extra, "duracao": int(dur), "execute": int(ex[0]) if ex else None, "dps": round(sum(e["amount"] + e.get("absorbed", 0) for _, _, e in dano) / dur),
             "deathWish": [int(t) for t in quando("Death Wish")], "recklessness": [int(t) for t in quando("Recklessness")], "pocao": pocao,
             "semWindfury": furos, "flametongueNoFuro": [ft(a, b) for a, b in furos],
             "hsPorMin": por_min("Heroic Strike"), "rageNoHS": round(st.median(hs)) if hs else None,
@@ -57,14 +70,33 @@ def main():
         b = BOSS.get(d["luta"]["encounterID"], d["luta"]["name"])
         m = medir(d, nomes, chefes)
         m["parse"], m["dpsRanking"] = parse.get((d["luta"]["id"], eu[d["id"]]), (None, None))
-        print(f"\n{b} (fight {d['luta']['id']})", {k: v for k, v in m.items() if k != "itens"})
+        print(f"\n{b} (fight {d['luta']['id']})", {k: v for k, v in m.items() if k not in ("itens", "fontes")})
         for k, v in salvo.get(b, {}).items():
             if k in m and m[k] != v:
                 print(f"   difere em {k}: salvo {v}, API {m[k]}")
-    for p in sorted(pasta.glob("topo-*.json.gz")):
-        ms = [medir(d, {int(k): v for k, v in d["nomes"].items()}) for d in json.load(gzip.open(p))]
-        md = lambda k: round(st.mean(x[k] for x in ms if x[k] is not None), 1)
-        print(f"\ntopo {p.name}: {len(ms)} jogadores", {k: md(k) for k in ("duracao", "dps", "hsPorMin", "rageNoHS", "overpowerRend", "bloodthirst", "whirlwind")})
+    # comparacao por grupo: primeiro por boss, depois a media dos bosses
+    MOSTRA = ("dps", "duracao", "ap", "hsPorMin", "cleavePorMin", "rageNoHS", "overpowerRend", "bloodthirst", "whirlwind", "criticoBranco", "erroBranco",
+              "criticoExecute", "paradoPct", "windfuryPct", "falhasWF", "pocoes")
+    media = lambda ms: {k: round(st.mean(v), 1) for k in MOSTRA if (v := [m[k] for m in ms if m[k] is not None])}
+    geral = {}
+    for p in sorted(pasta.glob("topo-*.json.gz"), key=lambda p: int(p.name[5:].split(".")[0])):
+        n = p.name[5:].split(".")[0]
+        por = {}
+        if (pasta / f"kill-{n}.json.gz").exists():
+            por["voce"] = [medir(json.load(gzip.open(pasta / f"kill-{n}.json.gz")), nomes, chefes)]
+        for d in json.load(gzip.open(p)):
+            por.setdefault(d.get("grupo", "topo"), []).append(medir(d, {int(k): v for k, v in d["nomes"].items()}, set(d.get("chefes", []))))
+        print(f"\nluta {n}")
+        for g, ms in por.items():
+            geral.setdefault(g, []).append(ms)
+            print(f"  {g:9} ({len(ms)})", media(ms))
+    print("\nMEDIA DOS BOSSES")
+    fonte = lambda g, x: st.mean(st.mean(m["fontes"].get(x, 0) for m in ms) for ms in geral[g])
+    for g, lutas in geral.items():
+        linhas = [media(ms) for ms in lutas]
+        print(f"  {g:9}", {k: round(st.mean(l[k] for l in linhas if k in l), 1) for k in MOSTRA if any(k in l for l in linhas)})
+        nomes_f = {x for ms in lutas for m in ms for x in m["fontes"]}
+        print("            fontes", dict(sorted(((x, round(fonte(g, x))) for x in nomes_f if fonte(g, x) >= 2), key=lambda y: -y[1])))
 
 
 if __name__ == "__main__":
