@@ -44,12 +44,28 @@ def pedir(url, corpo, cab):
 
 def explica(codigo, url, texto):
     if url.endswith("/oauth/token"):
+        if "invalid_client" not in texto:
+            return "o site recusou o pedido de acesso: " + re.sub(r"[^a-z_ ]", "", texto.lower())[:80]
         return "a chave não foi aceita. Confira WCL_ID e WCL_SEGREDO nos Secrets do repositório."
     if codigo == 401 and "limit" in texto.lower():
         return "a chave existe, mas falta ligar os novos limites em https://forever.warcraftlogs.com/profile, na parte Web API."
     if codigo == 403:
         return "o site recusou o acesso deste servidor."
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", texto))[:200] or "sem detalhes"
+
+
+def chave():
+    """Lê a chave do ambiente, tira espaços e aspas colados junto e desfaz a troca entre ID e segredo."""
+    limpa = lambda n: os.environ[n].strip().strip("\"'").strip()
+    ident, segredo = limpa("WCL_ID"), limpa("WCL_SEGREDO")
+    uuid = lambda x: bool(re.fullmatch(r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", x))
+    if uuid(segredo) and not uuid(ident):
+        ident, segredo = segredo, ident
+    # só o formato vai para o status, nunca o valor
+    formato = {"id_parece_id": uuid(ident), "segredo_parece_segredo": bool(re.fullmatch(r"[A-Za-z0-9]{40}", segredo)),
+               "segredo_parece_id": uuid(segredo), "segredo_parece_chave_v1": bool(re.fullmatch(r"[0-9a-f]{32}", segredo)),
+               "id_parece_chave_v1": bool(re.fullmatch(r"[0-9a-f]{32}", ident)), "iguais": ident == segredo}
+    return ident, segredo, formato
 
 
 class Api:
@@ -130,7 +146,9 @@ def baixar(pedido, saida, status):
     if not re.fullmatch(r"[A-Za-z0-9]{16}", code):
         raise Falha("O código do log precisa ter 16 letras e números.")
     status["report"] = code
-    api = status["_api"] = Api(os.environ["WCL_ID"], os.environ["WCL_SEGREDO"])
+    ident, segredo, status["formato"] = chave()
+    api = status["_api"] = Api(ident, segredo)
+    del status["formato"]  # só interessa quando a chave é recusada
     r = api.report(code, f"title startTime endTime zone {{ id name }} fights(killType: Encounters) {{ {FIGHTS} }} "
                          "masterData { actors { id name type subType petOwner gameID } abilities { gameID name } }")
     kills = [l for l in r["fights"] if l["kill"]]
