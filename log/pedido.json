@@ -1,7 +1,6 @@
 {
  "report": "bxprV8YvkTDNzKCc",
- "jogador": "Gromor Gorehowl",
- "kills": false,
- "topo": {"fights": [1, 57, 26, 31, 36, 19, 45, 9, 51, 14], "classe": "Warrior", "spec": "Fury", "mediana": 3},
- "vez": 11
+ "jogador": "João Felipe",
+ "topo": {"fights": [1, 9, 14, 19, 26, 31, 36, 45, 51, 57], "classe": "Rogue", "spec": "Subtlety", "quantos": 4, "mediana": 4},
+ "vez": 12
 }
