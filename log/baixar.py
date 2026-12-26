@@ -205,6 +205,80 @@ def escolher(api, l, topo, total):
     return grupos
 
 
+TABELAS = {
+    "dano": "dataType: DamageDone, sourceID: {id}", "golpes": "dataType: Casts, sourceID: {id}",
+    "buffs": "dataType: Buffs, targetID: {id}", "debuffs": "dataType: Debuffs, hostilityType: Enemies, sourceID: {id}",
+}
+
+
+def tabelas(api, code, luta, ids):
+    """Tabelas prontas de um ou mais jogadores em uma luta, em um pedido só. Incluem os pets e gastam menos que os eventos."""
+    corpo = " ".join(" ".join(f"{k}_{i}: table(fightIDs: $f, {t.format(id=i)})" for k, t in TABELAS.items())
+                     + f" info_{i}: events(fightIDs: $f, dataType: CombatantInfo, sourceID: {i}) {{ data }}" for i in ids)
+    r = api.report(code, corpo, f=[luta["id"]])
+    return {i: {**{k: (r[f"{k}_{i}"] or {}).get("data") for k in TABELAS}, "info": ((r[f"info_{i}"] or {}).get("data") or [None])[0]} for i in ids}
+
+
+def baixar_dps(api, code, r, kills, pedido, saida, status):
+    """Todos os DPS da raid e, para cada spec, jogadores espalhados do parse 100 ao 90 nos mesmos bosses."""
+    por_id, eles, grupo, mortes = {l["id"]: l for l in kills}, [], [], {}
+    specs = {}  # (luta, classe, spec) -> total de parses
+    for x in r["rankings"]["data"]:
+        for c in x["roles"]["dps"]["characters"]:
+            if c.get("spec") and (not pedido.get("specs") or c["spec"] in pedido["specs"]):
+                specs[(x["fightID"], c["class"], c["spec"])] = c.get("totalParses") or 0
+                eles.append({"nome": c["name"], "classe": c["class"], "spec": c["spec"], "fight": x["fightID"], "parse": c.get("rankPercent"), "dps": c.get("amount")})
+    if pedido.get("jogadores", True):
+        for n, l in por_id.items():
+            meus = [e for e in eles if e["fight"] == n]
+            for e in meus:
+                achados = [a["id"] for a in jogador(r["masterData"]["actors"], e["nome"])]
+                e["id"] = next((i for i in achados if i in l["friendlyPlayers"]), achados[0])
+            for k in range(0, len(meus), 5):
+                t = tabelas(api, code, l, [e["id"] for e in meus[k:k + 5]])
+                for e in meus[k:k + 5]:
+                    e.update(t[e["id"]], luta=l)
+            mortes[n] = api.report(code, "m: table(fightIDs: $f, dataType: Deaths)", f=[n])["m"]["data"]
+        status["pontosJogadores"] = dict(api.pontos)
+    else:
+        eles = []
+    quer = int(pedido.get("faixa", 3))
+    paginas = {}
+
+    def pagina(n, cl, sp, p):
+        chave = (n, cl, sp, p)
+        if chave not in paginas:
+            k = api.q("worldData { encounter(id: $enc) { characterRankings(className: $cl, specName: $sp, metric: dps, page: $pag) } }",
+                      enc=por_id[n]["encounterID"], cl=cl, sp=sp, pag=p)["worldData"]["encounter"]["characterRankings"]
+            paginas[chave] = (k or {}).get("rankings") or []
+        return paginas[chave]
+
+    # do meio da faixa para as pontas: se os pontos acabarem, o que já veio continua equilibrado
+    for i in sorted(range(quer), key=lambda i: abs(i + .5 - quer / 2)):
+        for (n, cl, sp), total in specs.items():
+            if api.sobra() < RESERVA:
+                status["avisos"].append(f"Parei na rodada {i} do grupo, em {sp}, para não estourar o limite da hora.")
+                return grava(saida / "dps.json.gz", {"jogadores": eles, "grupo": grupo, "mortes": mortes})
+            pos = int(min(total * .10, 2000) * (i + .5) / quer)  # a API só mostra 2.000 posições
+            try:
+                lista = pagina(n, cl, sp, pos // 100 + 1)[pos % 100:][:3]
+            except Falha as e:
+                status["avisos"].append(f"{sp}, luta {n}: {e}")
+                continue
+            for k, x in enumerate(lista):
+                try:
+                    cod, ft = x["report"]["code"], x["report"]["fightID"]
+                    rp = api.report(cod, f"fights(fightIDs: $f) {{ {FIGHTS} }} masterData {{ actors(type: \"Player\") {{ id name type subType }} }}", f=[ft])
+                    l, achados = rp["fights"][0], [a["id"] for a in jogador(rp["masterData"]["actors"], x["name"])]
+                    eu = next((a for a in achados if a in (l.get("friendlyPlayers") or [])), achados[0])
+                    grupo.append({"classe": cl, "spec": sp, "fight": n, "parse": round(100 - 100 * (pos + k) / total, 1), "dps": x["amount"],
+                                  "luta": l, **tabelas(api, cod, l, [eu])[eu]})
+                    break
+                except (Falha, KeyError, IndexError, TypeError) as e:
+                    status["avisos"].append(f"Pulei {x.get('name', '?')} ({sp}, luta {n}): {e}")
+    grava(saida / "dps.json.gz", {"jogadores": eles, "grupo": grupo, "mortes": mortes})
+
+
 def baixar(pedido, saida, status):
     code, nome = str(pedido["report"]), str(pedido["jogador"])
     code = (re.search(r"reports/(\w+)", code) or [None, code])[1]
@@ -227,6 +301,8 @@ def baixar(pedido, saida, status):
                                      "mortes: table(fightIDs: $f, dataType: Deaths)", f=[l["id"]])
         grava(saida / f"kill-{l['id']}.json.gz", d)
         status["kills"].append({"fight": l["id"], "boss": l["name"], **{k: len(d[k]) for k in ("golpes", "dano", "buffs", "equipamento")}})
+    if pedido.get("dps"):
+        baixar_dps(api, code, r, kills, pedido["dps"], saida, status)
     topo = pedido.get("topo") or {}
     totais = {x["fightID"]: c.get("totalParses") for x in (r.get("rankings") or {}).get("data", []) for papel in x["roles"].values()
               for c in papel["characters"] if c.get("name", "").casefold() == nome.casefold()}
