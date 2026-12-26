@@ -123,7 +123,7 @@ let cur;
 function draw(){
  const b=boss(),t=T(),s=S[st.spec],p=cur=plan();
  document.querySelectorAll('[data-spec]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.spec==st.spec));
- if($('scene').dataset.r!=b.raid){$('scene').innerHTML=SC[b.raid];$('scene').dataset.r=b.raid}
+ if($('scene').dataset.r!=b.raid){$('scene').innerHTML=SALA(b.raid);$('scene').dataset.r=b.raid}
  $('raid').textContent=b.raid;$('pick').innerHTML=b.name+'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>';
  $('meta').textContent=f(t)+(st.dur[b.id]?', duração que você ajustou':b.log?', sua kill de '+b.log:b.grp?', kill do seu grupo em '+b.grp:b.id=='wildking'?', duração vinda de um guia':', duração de exemplo')+(b.q?`. Parse ${b.q}`:'');
  $('gr').innerHTML=RAIDS.map(r=>`<section><h3>${r}</h3>${B.filter(x=>x.raid==r).map(x=>`<button data-boss="${x.id}" aria-pressed="${x==b}"><span>${x.name}</span><small>${x.q||''}</small></button>`).join('')}</section>`).join('');
