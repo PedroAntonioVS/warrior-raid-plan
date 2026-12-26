@@ -207,7 +207,7 @@ def escolher(api, l, topo, total):
 
 TABELAS = {
     "dano": "dataType: DamageDone, sourceID: {id}", "golpes": "dataType: Casts, sourceID: {id}",
-    "buffs": "dataType: Buffs, targetID: {id}", "debuffs": "dataType: Debuffs, hostilityType: Enemies, sourceID: {id}",
+    "buffs": "dataType: Buffs, targetID: {id}",
 }
 
 
@@ -222,14 +222,16 @@ def tabelas(api, code, luta, ids):
 def baixar_dps(api, code, r, kills, pedido, saida, status):
     """Todos os DPS da raid e, para cada spec, jogadores espalhados do parse 100 ao 90 nos mesmos bosses."""
     por_id, eles, grupo, mortes = {l["id"]: l for l in kills}, [], [], {}
+    lutas, reserva = pedido.get("fights") or list(por_id), pedido.get("reserva", RESERVA)
     specs = {}  # (luta, classe, spec) -> total de parses
     for x in r["rankings"]["data"]:
         for c in x["roles"]["dps"]["characters"]:
-            if c.get("spec") and (not pedido.get("specs") or c["spec"] in pedido["specs"]):
+            if x["fightID"] in lutas and c.get("spec") and (not pedido.get("specs") or c["spec"] in pedido["specs"]):
                 specs[(x["fightID"], c["class"], c["spec"])] = c.get("totalParses") or 0
                 eles.append({"nome": c["name"], "classe": c["class"], "spec": c["spec"], "fight": x["fightID"], "parse": c.get("rankPercent"), "dps": c.get("amount")})
     if pedido.get("jogadores", True):
         for n, l in por_id.items():
+            mortes[n] = api.report(code, "m: table(fightIDs: $f, dataType: Deaths)", f=[n])["m"]["data"]
             meus = [e for e in eles if e["fight"] == n]
             for e in meus:
                 achados = [a["id"] for a in jogador(r["masterData"]["actors"], e["nome"])]
@@ -238,7 +240,6 @@ def baixar_dps(api, code, r, kills, pedido, saida, status):
                 t = tabelas(api, code, l, [e["id"] for e in meus[k:k + 5]])
                 for e in meus[k:k + 5]:
                     e.update(t[e["id"]], luta=l)
-            mortes[n] = api.report(code, "m: table(fightIDs: $f, dataType: Deaths)", f=[n])["m"]["data"]
         status["pontosJogadores"] = dict(api.pontos)
     else:
         eles = []
@@ -256,7 +257,7 @@ def baixar_dps(api, code, r, kills, pedido, saida, status):
     # do meio da faixa para as pontas: se os pontos acabarem, o que já veio continua equilibrado
     for i in sorted(range(quer), key=lambda i: abs(i + .5 - quer / 2)):
         for (n, cl, sp), total in specs.items():
-            if api.sobra() < RESERVA:
+            if api.sobra() < reserva:
                 status["avisos"].append(f"Parei na rodada {i} do grupo, em {sp}, para não estourar o limite da hora.")
                 return grava(saida / "dps.json.gz", {"jogadores": eles, "grupo": grupo, "mortes": mortes})
             pos = int(min(total * .10, 2000) * (i + .5) / quer)  # a API só mostra 2.000 posições

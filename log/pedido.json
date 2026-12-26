@@ -2,6 +2,7 @@
  "report": "bxprV8YvkTDNzKCc",
  "jogador": "Gromor Gorehowl",
  "kills": false,
- "dps": {"faixa": 3, "specs": ["Shadow"]},
- "vez": 17
+ "dps": {"fights": [1, 14, 26, 45, 51], "faixa": 2, "reserva": 40,
+  "specs": ["Arcane", "Shadow", "Feral", "BeastMastery", "Survival", "Subtlety", "Affliction", "Enhancement", "Retribution"]},
+ "vez": 18
 }
