@@ -1,6 +1,7 @@
 {
  "report": "bxprV8YvkTDNzKCc",
  "jogador": "João Felipe",
- "topo": {"fights": [1, 9, 14, 19, 26, 31, 36, 45, 51, 57], "classe": "Rogue", "spec": "Subtlety", "quantos": 4, "mediana": 4},
- "vez": 12
+ "kills": true,
+ "topo": {"fights": [1, 9, 19, 26], "classe": "Rogue", "spec": "Subtlety", "faixa": 10},
+ "vez": 13
 }
