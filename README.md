@@ -66,7 +66,7 @@ Mudar `log/pedido.json` na `main` inicia a automação `Baixar log`. Ela grava n
 - `status.json`: se deu certo, o motivo de uma falha e os pontos gastos.
 - `resumo.json`: lutas, jogadores, habilidades e parses.
 - `kill-N.json.gz`: golpes com Rage, dano, buffs e equipamento do jogador, e as tabelas da raid.
-- `topo-N.json.gz`: o mesmo, de outros jogadores, só para as lutas em `topo.fights`. `quantos` traz os primeiros do ranking, `parecidos` os melhores com luta de duração parecida e `mediana` os do fim do ranking público, que hoje fica perto do parse 92.
+- `topo-N.json.gz`: o mesmo, de outros jogadores, só para as lutas em `topo.fights`. `quantos` traz os primeiros do ranking, `parecidos` os melhores com luta de duração parecida e `mediana` os do fim do ranking público, que hoje fica perto do parse 92. `faixa` traz jogadores espalhados por igual do parse 100 ao 90, com `rank.parse` em cada um.
 
 Para funcionar, o repositório precisa dos Secrets `WCL_ID` e `WCL_SEGREDO`, de uma chave criada em https://forever.warcraftlogs.com/api/clients/ e com os novos limites ligados em https://forever.warcraftlogs.com/profile. A chave nunca fica nos arquivos.
 

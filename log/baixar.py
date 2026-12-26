@@ -145,7 +145,8 @@ def grava(p, dado):
 
 
 def escolher(api, l, topo, total):
-    """Quem comparar com a luta l: topo (os primeiros), parecidos (os melhores com duração perto da dele) e mediana (parse perto de 50)."""
+    """Quem comparar com a luta l: topo (os primeiros), parecidos (os melhores com duração perto da dele) mediana (parse perto de 50)
+    e faixa (espalhados por igual do parse 100 ao 90)."""
     def pagina(n):
         k = api.q("worldData { encounter(id: $enc) { characterRankings(className: $cl, specName: $sp, metric: dps, page: $pag) } }",
                   enc=l["encounterID"], cl=topo["classe"], sp=topo["spec"], pag=n)["worldData"]["encounter"]["characterRankings"]
@@ -170,6 +171,24 @@ def escolher(api, l, topo, total):
             lista = pagina(n)
         topo.setdefault("paginas", {})[l["id"]] = {"pagina": n, "parsePerto": round(100 - n * 1e4 / total)}
         grupos["mediana"] = ([x for x in lista if perto(x, .25)] or lista, int(topo["mediana"]))
+    if topo.get("faixa") and total:
+        quer, paginas = int(topo["faixa"]), {1: primeira} if primeira else {}
+        def le(n):
+            if n not in paginas:
+                paginas[n] = pagina(n)
+            return paginas[n]
+        fim = max(1, -(-round(total * .10) // 100))
+        while fim > 1 and not le(fim):  # o ranking da API pode acabar antes do parse 90
+            fim -= 1
+        ate = min(round(total * .10), (fim - 1) * 100 + len(le(fim)))
+        escolhidos, reserva = [], []
+        for i in range(quer):
+            pos = int(ate * (i + .5) / quer)
+            lista, j = le(pos // 100 + 1), pos % 100
+            for k, x in enumerate(lista[j:j + 3]):
+                (reserva if k else escolhidos).append({**x, "posicao": pos + k + 1, "parse": round(100 - 100 * (pos + k) / total, 1)})
+        topo.setdefault("paginas", {}).setdefault(l["id"], {})["faixaAte"] = round(100 - 100 * ate / total, 1)
+        grupos["faixa"] = (escolhidos + reserva, quer)
     return grupos
 
 
