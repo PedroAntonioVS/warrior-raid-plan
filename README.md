@@ -72,6 +72,14 @@ Para funcionar, o repositório precisa dos Secrets `WCL_ID` e `WCL_SEGREDO`, de 
 
 Para medir: `git fetch origin dados-log`, extraia o branch em uma pasta vazia com `git archive` e rode `python3 log/analisar.py PASTA AAAA-MM-DD`.
 
+Para comparar qualquer classe com o grupo do ranking: `python3 log/comparar.py PASTA`. Mostra golpes, recursos, dano, buffs, talentos, gear e encantamentos. `--lutas 1,9` escolhe as lutas, `--kills` usa os kills de outra pasta e `--db` troca IDs por nomes.
+
+As médias atuais ficam em `log/referencia.md`.
+
+## Simular uma troca
+
+`log/sim/montar.sh PASTA` baixa e compila o WoWSims do Forever. Depois, `python3 log/sim/simular.py --sim PASTA --perfil fury --kill KILL --topo PASTA_DO_RANKING` lê o gear do log e mede, uma por uma, as trocas que o grupo usa. Perfis: `fury`, `arms` e `sub`. Compare só as diferenças entre as linhas.
+
 ## Testar no computador
 
 A página lê arquivos, então precisa de um servidor local: `python3 -m http.server` e depois http://localhost:8000.
