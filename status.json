@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "vez": 17,
+ "kills": [],
+ "topo": [],
+ "avisos": [
+  "Parei na rodada 1 do grupo, em Shadow, para não estourar o limite da hora."
+ ],
+ "report": "bxprV8YvkTDNzKCc",
+ "pontosJogadores": {
+  "limitPerHour": 1000,
+  "pointsSpentThisHour": 884.71,
+  "pointsResetIn": 1469,
+  "databaseLimitPerHour": 250,
+  "databasePointsSpentThisHour": 223
+ },
+ "pontos": {
+  "limitPerHour": 1000,
+  "pointsSpentThisHour": 884.71,
+  "pointsResetIn": 1469,
+  "databaseLimitPerHour": 250,
+  "databasePointsSpentThisHour": 223
+ },
+ "chamadas": 22
+}
