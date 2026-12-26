@@ -1,7 +1,7 @@
 {
  "report": "bxprV8YvkTDNzKCc",
- "jogador": "João Felipe",
- "kills": true,
- "topo": {"fights": [1, 9, 19, 26], "classe": "Rogue", "spec": "Subtlety", "faixa": 10},
- "vez": 13
+ "jogador": "Gromor",
+ "kills": false,
+ "topo": {"fights": [1, 9, 14, 19, 26, 31, 36, 45, 51, 57], "classe": "Warrior", "spec": "Fury", "faixa": 7},
+ "vez": 14
 }
