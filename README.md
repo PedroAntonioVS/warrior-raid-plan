@@ -9,6 +9,7 @@ Plano de raid para Warrior Fury e Arms no World of Warcraft Forever, feito para 
 | Bosses | Hora de cada cooldown, skills do boss com a resposta do warrior e cronômetro ao vivo |
 | Logs | Parse por boss, uso de cooldowns e histórico das últimas raids |
 | Grupo | Buffs que dependem dos outros, sempre só da última raid |
+| Classes | Cada DPS da raid ao lado da mesma spec: DPS por fonte, o que melhorar e pontos fortes |
 | Melhorias | O que trocar, onde conseguir e quanto custa |
 | BiS | Lista de Fury com duas armas e de Arms com arma de duas mãos |
 | Rotação | Prioridade, Rage e comparação com o topo |
@@ -52,10 +53,11 @@ Os horários são em segundos desde o início da luta.
 | `grupo` | `numeros`, `pedidos`, `bom` e `suaParte`, da aba Grupo |
 | `comparacao` | DPS por fonte contra outros jogadores. Com `texto` e `rotulo`, vale para a raid toda; com `boss` e `topo`, para uma luta |
 | `rotacao` | Comparação na aba Rotação, por spec. `coluna` é o nome do outro grupo |
+| `classes` | Aba Classes. `log/classes.py` grava os números; `melhorar` e `fortes` são pares de título e texto, escritos à mão |
 | `gear` | Peça usada em cada slot. As que estão na BiS já aparecem marcadas |
 | `checklist` | Troca o texto de um item do checklist |
 
-Se a raid nova não tiver `comparacao`, `rotacao` ou `gear`, a página usa a mais recente que tiver e diz a data.
+Se a raid nova não tiver `comparacao`, `rotacao`, `classes` ou `gear`, a página usa a mais recente que tiver e diz a data.
 
 Uma raid antiga pode ter só `duracao` e `parse` em cada boss.
 
@@ -73,6 +75,8 @@ Para funcionar, o repositório precisa dos Secrets `WCL_ID` e `WCL_SEGREDO`, de 
 Para medir: `git fetch origin dados-log`, extraia o branch em uma pasta vazia com `git archive` e rode `python3 log/analisar.py PASTA AAAA-MM-DD`.
 
 Para comparar qualquer classe com o grupo do ranking: `python3 log/comparar.py PASTA`. Mostra golpes, recursos, dano, buffs, talentos, gear e encantamentos. `--lutas 1,9` escolhe as lutas, `--kills` usa os kills de outra pasta e `--db` troca IDs por nomes.
+
+Para comparar todos os DPS da raid, use `"dps": {"fights": [1, 14, 26, 45, 51], "faixa": 2}` no pedido. O dado vem em `dps.json.gz`, com as tabelas prontas de cada jogador e do grupo de cada spec. `specs` limita as specs, `jogadores: false` baixa só o grupo e `reserva` é quantos pontos deixar sobrando. Cada kill gasta cerca de 5 pontos. Depois, `python3 log/classes.py PASTA` mostra as medidas e `--json raids/AAAA-MM-DD.json` grava os números.
 
 As médias atuais ficam em `log/referencia.md`.
 

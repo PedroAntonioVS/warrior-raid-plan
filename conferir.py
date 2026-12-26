@@ -42,6 +42,10 @@ def confere(nome, r, ultima):
     for item in r.get("gear", {}).values():
         if item not in ITENS:
             avisos.append(f"{nome}: {item} não está em guia.js, então aparece sem foto e sem link")
+    for j in r.get("classes", {}).get("jogadores", []):
+        for c in ("classe", "spec", "parse", "dps", "topo", "kills", "comparadas", "fontes", "melhorar", "fortes"):
+            if not j.get(c):
+                e(f"classes: falta {c} de {j.get('nome')}")
     if ultima:
         for c in ("pocao", "destaques", "grupo", "gear"):
             if c not in r:

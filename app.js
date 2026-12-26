@@ -85,8 +85,8 @@ const falhas=()=>{const w=ULT&&Object.values(ULT.kills).filter(k=>k.semWindfury)
 function montar(){
 $('ups').innerHTML=UPS.map(([i,n,d,h,c,g],k)=>`${!k||!g!=!UPS[k-1][5]?`<h3 class="uh">${g?'Com ouro':'De graça'}</h3>`:''}<div class="ui"><input type="checkbox" id="u-${i}" data-c="up_${i}"><label for="u-${i}"><b>${n}</b><span>${i=='wf'?falhas()||d:d}</span></label><div>${UI[i]?`<div class="chs">${UI[i].map(x=>wh(x,'','mini')).join('')}</div>`:''}${h}<em>${c[0].toUpperCase()+c.slice(1)}</em></div></div>`).join('');
 $('items').innerHTML=CG.map(([h,ids])=>`<section><h3>${h}</h3>${ids.map(i=>{const c=C.find(c=>c[0]==i);return ck('c-'+i,i,c[1],h[0]=='S'?'':ULT?.checklist?.[i]||c[2],CI[i]?`<a class="wi ic" href="https://www.wowhead.com/forever/item=${IT[CI[i]][0]}" target="_blank" rel="noopener" aria-label="${CI[i]} no Wowhead">${pic(CI[i])}</a>`:'')}).join('')}</section>`).join('');
-if(!ULT){for(const v of['logs','grupo'])$('v-'+v).innerHTML='<h2>Não consegui carregar a raid</h2><p class="lead">O plano dos bosses continua funcionando, com durações de exemplo. Confira a internet e recarregue a página.</p>';$('comp').hidden=true;return}
-logs();grupo();comparar();
+if(!ULT){for(const v of['logs','grupo','classes'])$('v-'+v).innerHTML='<h2>Não consegui carregar a raid</h2><p class="lead">O plano dos bosses continua funcionando, com durações de exemplo. Confira a internet e recarregue a página.</p>';$('comp').hidden=true;return}
+logs();grupo();classes();comparar();
 $('bd').textContent=com('gear')?`Marque o que já tem; o que estava no seu log de ${dx(com('gear'))} já vem marcado. `:'Marque o que já tem. ';
 }
 function logs(){
@@ -118,6 +118,19 @@ const r=com('comparacao'),c=r?.comparacao,k=c&&(c.boss?r.kills[c.boss]:c.texto);
 $('ct').textContent=c.titulo;$('cl').innerHTML=(c.texto||`DPS por fonte no ${nome(c.boss)}. Você em ${f(k.duracao)}, com ${k.dps} de DPS; um ${c.topo.quem} em ${f(c.topo.duracao)}, com <a href="${c.topo.link}">${c.topo.dps}</a>.`)+velha(r);$('cq').textContent=c.rotulo||'Top 30';
 const m=Math.max(...c.fontes.flatMap(x=>x.slice(1)))/100;
 $('cmp').innerHTML=c.fontes.map(([n,a,b])=>`<div class="cmp"><strong>${n}</strong><i style="width:${a/m}%"></i><em>${a}</em><i class="a" style="width:${b/m}%"></i><em>${b}</em></div>`).join('');
+}
+// ---------- aba Classes: cada DPS da raid contra a mesma spec
+const CLS={Druid:['Druida','#ff7c0a'],Hunter:['Hunter','#aad372'],Mage:['Mago','#3fc7eb'],Paladin:['Paladino','#f48cba'],Priest:['Priest','#fff'],Rogue:['Rogue','#fff468'],Shaman:['Xamã','#0070dd'],Warlock:['Warlock','#8788ee'],Warrior:['Warrior','#c69b6d']};
+const spec=j=>`${CLS[j.classe]?.[0]||j.classe} ${j.spec.replace('BeastMastery','Beast Mastery')}`;
+function classes(){
+ const r=com('classes'),c=r?.classes;
+ if(!c){$('v-classes').innerHTML='<h2>Ainda não há comparação por classe</h2><p class="lead">Ela aparece aqui depois do próximo log.</p>';return}
+ const j=c.jogadores.find(x=>x.nome==st.jog)||c.jogadores[0],m=Math.max(...j.fontes.flatMap(x=>x.slice(1)))/100,d=Math.round((j.topo/j.dps-1)*100);
+ $('jl').innerHTML=`Os DPS da raid de ${dx(r)}, cada um ao lado de jogadores da mesma spec com parse de 90 a 100, nos mesmos bosses. O número é o parse médio nessas kills. <a href="${link(r)}">Abrir o log</a>`;
+ $('js').innerHTML=c.jogadores.map(x=>`<button data-jog="${x.nome}" aria-pressed="${x==j}"><i style="background:${CLS[x.classe]?.[1]||'var(--dim)'}"></i><b>${x.nome}</b><small>${spec(x)}</small><span class="num" aria-label="parse ${x.parse}">${x.parse}</span></button>`).join('');
+ $('jg').innerHTML=`<h2>${j.nome}</h2><p class="lead">${spec(j)}: ${j.dps} de DPS em ${j.kills} kills, contra ${j.topo} de ${j.comparadas} kills do grupo comparado${d>0?`, ${d}% a mais`:''}.${j.nota?' '+j.nota:''}</p>
+<div class="jd"><section><h3>DPS por fonte</h3><div class="key" style="margin-top:14px"><span><i style="background:var(--war)"></i>${j.nome}</span><span><i style="background:var(--bone)"></i>${c.rotulo}</span></div>${j.fontes.map(([n,a,b])=>`<div class="cmp"><strong>${n}</strong><i style="width:${a/m}%"></i><em>${a}</em><i class="a" style="width:${b/m}%"></i><em>${b}</em></div>`).join('')}</section>
+<section><div><h3>O que melhorar</h3><ol>${j.melhorar.map(([a,b])=>`<li><b>${a}</b><span class="dim">${b}</span></li>`).join('')}</ol></div><div><h3>Pontos fortes</h3><ul>${j.fortes.map(([a,b])=>`<li><b>${a}</b><span class="dim">${b}</span></li>`).join('')}</ul></div></section></div>`;
 }
 let cur;
 function draw(){
@@ -164,7 +177,7 @@ function tick(){
 function route(){const h=location.hash.slice(1),v=VW.some(x=>x[0]==h)?h:'boss';VW.forEach(([i])=>$('v-'+i).hidden=i!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 const up=o=>{const op=[...document.querySelectorAll('#sks details')].map(d=>d.open);Object.assign(st,o);save();draw();if(!o.boss)document.querySelectorAll('#sks details').forEach((d,i)=>d.open=!!op[i])},setD=x=>up({dur:{...st.dur,[st.boss]:Math.max(60,Math.min(boss().max,x))}}),go=n=>up({boss:B[(B.indexOf(boss())+n+B.length)%B.length].id,t0:0});
-document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.ask){const b=e.target.closest('button');navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>b.textContent='Copiada',()=>b.textContent='Não deu para copiar').finally(()=>setTimeout(()=>b.textContent='Copiar mensagem',1800))}if(d.spec)up({spec:d.spec});if(d.boss){$('dlg').close();if(d.boss!=st.boss)up({boss:d.boss,t0:0})}});
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.ask){const b=e.target.closest('button');navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>b.textContent='Copiada',()=>b.textContent='Não deu para copiar').finally(()=>setTimeout(()=>b.textContent='Copiar mensagem',1800))}if(d.jog){st.jog=e.target.closest('button').dataset.jog;save();classes();[...$('js').children].find(x=>x.dataset.jog==st.jog)?.focus()}if(d.spec)up({spec:d.spec});if(d.boss){$('dlg').close();if(d.boss!=st.boss)up({boss:d.boss,t0:0})}});
 $('pick').onclick=()=>$('dlg').showModal();$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};$('prev').onclick=()=>go(-1);$('nextb').onclick=()=>go(1);
 $('dur').oninput=e=>setD(+e.target.value);$('less').onclick=()=>setD(T()-15);$('more').onclick=()=>setD(T()+15);$('win').oninput=e=>up({win:{...st.win,[st.boss]:+e.target.value}});
 $('race').onchange=e=>up({race:e.target.value});$('reck').onchange=e=>up({reck:e.target.checked});$('go').onclick=()=>up({t0:st.t0?0:Date.now()});$('half').onclick=()=>setD(Math.round((Date.now()-st.t0)/500/5)*5);
@@ -172,7 +185,7 @@ document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){st.chk={
 $('clr').onclick=()=>{st.chk=Object.fromEntries(Object.entries(st.chk).filter(([k])=>/^(up|bis)_/.test(k)));sync();save();count()};
 $('copy').onclick=async()=>{const x=`${boss().name}, ${st.spec=='fury'?'Fury':'Arms'}, ${f(T())}\n`+cur.ev.map(e=>(e.g&&e.g[0]!=f(e.t)?`${e.g[0]} (perto de ${f(e.t)})`:f(e.t))+' '+e.n.join(' + ')).join('\n');let ok=1;try{await navigator.clipboard.writeText(x)}catch(e){ok=0}$('copy').textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>$('copy').textContent='Copiar plano',1800)};
 const sync=()=>document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!has(e.dataset.c));
-const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}load(d);sync();route();draw();window.claude?.hot?.snapshot?.(()=>st)};
+const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}load(d);if(ULT)classes();sync();route();draw();window.claude?.hot?.snapshot?.(()=>st)};
 (async()=>{
  try{RA=esc(await Promise.all((await ler('raids/index.json')).map(n=>ler('raids/'+n)))).sort((a,b)=>b.data.localeCompare(a.data))}catch(e){console.error(e)}
  preparar();montar();
