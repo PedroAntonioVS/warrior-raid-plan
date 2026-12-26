@@ -32,7 +32,7 @@ Arms, luta inteira, por minuto: Mortal Strike 6,6; Overpower 3,5; Hamstring 3,1;
 | Encantamentos e todas as trocas que subiram o DPS | 966 | +56 |
 | Só os talentos do preset Fury | 922 | +13 |
 | Só trocar Mighty Rage por Major Frenzy | 898 | -11 |
-| Arms com Destiny no lugar das duas espadas, mesmo resto | 976 | +67 |
+| Arms com Destiny (Crusader) no lugar das duas espadas, talentos do preset Arms, mesmo resto | 976 | +67; contra o preset Fury, +54 |
 
 O erro de cada linha é menor que 1. Nos logs reais, Arms não aparece na frente de Fury, então a vantagem de Arms ainda precisa de teste.
 
