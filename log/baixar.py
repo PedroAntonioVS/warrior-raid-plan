@@ -144,6 +144,19 @@ def grava(p, dado):
     p.write_bytes(gzip.compress(texto, 9, mtime=0) if p.suffix == ".gz" else texto)
 
 
+def total_da_spec(api, l, topo):
+    """Quantos parses a spec tem no boss. Serve quando ela não é a do jogador: lê do log de quem está no ranking."""
+    k = api.q("worldData { encounter(id: $enc) { characterRankings(className: $cl, specName: $sp, metric: dps, page: $pag) } }",
+              enc=l["encounterID"], cl=topo["classe"], sp=topo["spec"], pag=1)["worldData"]["encounter"]["characterRankings"]
+    for x in ((k or {}).get("rankings") or [])[:4]:
+        r = api.report(x["report"]["code"], "rankings(fightIDs: $f, playerMetric: dps)", f=[x["report"]["fightID"]])["rankings"]
+        for papel in (y for d in r.get("data", []) for y in d["roles"].values()):
+            for c in papel["characters"]:
+                if c.get("name") == x["name"] and c.get("spec") == topo["spec"] and c.get("totalParses"):
+                    return c["totalParses"]
+    return None
+
+
 def escolher(api, l, topo, total):
     """Quem comparar com a luta l: topo (os primeiros), parecidos (os melhores com duração perto da dele) mediana (parse perto de 50)
     e faixa (espalhados por igual do parse 100 ao 90)."""
@@ -217,9 +230,15 @@ def baixar(pedido, saida, status):
     topo = pedido.get("topo") or {}
     totais = {x["fightID"]: c.get("totalParses") for x in (r.get("rankings") or {}).get("data", []) for papel in x["roles"].values()
               for c in papel["characters"] if c.get("name", "").casefold() == nome.casefold()}
+    specs = {x["fightID"]: c.get("spec") for x in (r.get("rankings") or {}).get("data", []) for papel in x["roles"].values()
+             for c in papel["characters"] if c.get("name", "").casefold() == nome.casefold()}
     por_id = {l["id"]: l for l in kills}
     for l in (por_id[i] for i in topo.get("fights", []) if i in por_id):
         feitos, conta = [], {}
+        if topo.get("spec") != specs.get(l["id"]):
+            totais[l["id"]] = total_da_spec(api, l, topo)
+            if not totais[l["id"]]:
+                status["avisos"].append(f"Não achei o total de parses de {topo.get('spec')} em {l['name']}.")
         for grupo, (lista, quer) in escolher(api, l, topo, totais.get(l["id"])).items():
             conta[grupo] = 0
             for x in lista[: quer * 2 + 2]:
